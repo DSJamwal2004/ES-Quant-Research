@@ -1,0 +1,59 @@
+{
+  "protocol_version": "1.0.0",
+  "evaluation_period": "Validation (2023-01-01 to 2024-12-31)",
+  "candidate_trades_count": 60,
+  "comparison": {
+    "E3": {
+      "features": "Technical_TierA",
+      "n_features": 13,
+      "log_loss": 0.1454,
+      "brier_score": 0.0323,
+      "pr_auc": 0.0404,
+      "roc_auc": 0.625,
+      "trades_taken": 9,
+      "win_rate": 0.1111,
+      "cumulative_return": -0.0374,
+      "sharpe_ratio": -1.1628,
+      "max_drawdown": 0.039
+    },
+    "E4": {
+      "features": "Technical_plus_Macro",
+      "n_features": 23,
+      "log_loss": 0.1471,
+      "brier_score": 0.0324,
+      "pr_auc": 0.0359,
+      "roc_auc": 0.5733,
+      "trades_taken": 8,
+      "win_rate": 0.125,
+      "cumulative_return": -0.0301,
+      "sharpe_ratio": -0.9392,
+      "max_drawdown": 0.0317
+    },
+    "E5": {
+      "features": "Technical_plus_News",
+      "n_features": 19,
+      "log_loss": 0.1503,
+      "brier_score": 0.0326,
+      "pr_auc": 0.0324,
+      "roc_auc": 0.5259,
+      "trades_taken": 7,
+      "win_rate": 0.1429,
+      "cumulative_return": -0.0257,
+      "sharpe_ratio": -0.7928,
+      "max_drawdown": 0.0317
+    },
+    "E6": {
+      "features": "Multimodal_Full",
+      "n_features": 29,
+      "log_loss": 0.1512,
+      "brier_score": 0.0326,
+      "pr_auc": 0.0299,
+      "roc_auc": 0.4871,
+      "trades_taken": 5,
+      "win_rate": 0.0,
+      "cumulative_return": -0.0219,
+      "sharpe_ratio": -16.0175,
+      "max_drawdown": 0.0181
+    }
+  }
+}
