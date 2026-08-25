@@ -397,3 +397,27 @@ class TestProviderInterfaces:
         assert isinstance(meta, dict)
         assert meta["provider"] == "Databento"
         assert meta["instrument"] == "ES"
+
+    def test_quantconnect_load_loads_validation_sample_to_canonical_schema(self) -> None:
+        from src.data.providers.quantconnect import QuantConnectProvider
+        provider = QuantConnectProvider()
+        df = provider.load()
+        assert isinstance(df, pd.DataFrame)
+        assert len(df) == 42
+        for col in ["timestamp", "open", "high", "low", "close", "volume"]:
+            assert col in df.columns, f"Missing canonical column: {col}"
+        # Verify timezone is America/New_York
+        assert str(df["timestamp"].dt.tz) == "America/New_York"
+        # Verify validation passes
+        report = provider.validate(df)
+        assert report.passed, f"QuantConnect validation failed: {report.errors}"
+
+    def test_quantconnect_metadata_returns_dict(self) -> None:
+        from src.data.providers.quantconnect import QuantConnectProvider
+        provider = QuantConnectProvider()
+        meta = provider.metadata()
+        assert isinstance(meta, dict)
+        assert meta["provider"] == "QuantConnect"
+        assert meta["instrument"] == "ES"
+        assert meta["status"] == "verified_validation_prototype"
+

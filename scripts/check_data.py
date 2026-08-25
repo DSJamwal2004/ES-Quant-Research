@@ -212,9 +212,14 @@ def main() -> int:
         print(_info(f"Rows    : {info['rows']:,}"))
         print(_info(f"Columns : {info['columns']}"))
 
+        # Check if file is an auxiliary event / metadata file (e.g. mapping events)
+        if any(keyword in file_path.name.lower() for keyword in ["mapping", "metadata", "events", "definition"]):
+            print(_info("Identified as auxiliary metadata/event file -- skipping OHLCV checks."))
+            continue
+
         # Normalise timestamp column
         ts_col = None
-        for candidate in ["timestamp", "date", "Date", "Timestamp", "datetime", "DateTime"]:
+        for candidate in ["timestamp", "date", "Date", "Timestamp", "datetime", "DateTime", "time", "Time", "ts_event"]:
             if candidate in df.columns:
                 ts_col = candidate
                 break
