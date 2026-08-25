@@ -1,0 +1,48 @@
+{
+  "TRAIN": {
+    "total_events": 116,
+    "long_events": 93,
+    "short_events": 23,
+    "success_events": 63,
+    "failure_events": 53,
+    "success_rate": 0.5431,
+    "barrier_counts": {
+      "profit": 63,
+      "stop": 32,
+      "ambiguous_stop": 21
+    },
+    "average_holding_bars": 1.64,
+    "median_holding_bars": 1.0
+  },
+  "DEV": {
+    "total_events": 67,
+    "long_events": 38,
+    "short_events": 29,
+    "success_events": 41,
+    "failure_events": 26,
+    "success_rate": 0.6119,
+    "barrier_counts": {
+      "profit": 41,
+      "ambiguous_stop": 17,
+      "stop": 9
+    },
+    "average_holding_bars": 1.67,
+    "median_holding_bars": 1.0
+  },
+  "VAL": {
+    "total_events": 26,
+    "long_events": 18,
+    "short_events": 8,
+    "success_events": 10,
+    "failure_events": 16,
+    "success_rate": 0.3846,
+    "barrier_counts": {
+      "profit": 10,
+      "ambiguous_stop": 6,
+      "stop": 5,
+      "vertical": 5
+    },
+    "average_holding_bars": 4.0,
+    "median_holding_bars": 2.0
+  }
+}
