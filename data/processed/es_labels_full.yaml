@@ -1,15 +1,5 @@
 dataset_name: es_labels_full
 version: 1.0.0
 status: derived_labels_full
-created_at_utc: '2026-08-25T15:38:10.714050+00:00'
-methodology: Triple Barrier Method with Open[t+1] Entry Alignment
-parameters:
-  volatility_window: 20
-  profit_multiplier: 1.5
-  stop_multiplier: 1.0
-  vertical_horizon: 10
-  same_bar_ambiguity_policy: stop_loss_first
-artifact:
-  file_name: es_labels_full.parquet
-  checksum_sha256: e6389ce2121232d2a7888cc7e764ef88fe644502941f56a6c02660bf6d70ccad
-  total_events: 4354
+created_at_utc: '2026-08-25T15:43:03.584040+00:00'
+checksum_sha256: e6389ce2121232d2a7888cc7e764ef88fe644502941f56a6c02660bf6d70ccad

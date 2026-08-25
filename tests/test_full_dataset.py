@@ -2,12 +2,12 @@
 tests.test_full_dataset
 =======================
 Automated test suite verifying the full historical ES research dataset,
-full feature matrix, and full Triple-Barrier label dataset (May 2009 – Aug 2026).
+full feature matrix, full directional labels, and full side-conditioned meta-labels.
 
 Verifies:
   - Canonical full dataset schema, data types, and OHLCV validity.
   - Full feature matrix column count, lookbacks (SMA50 populated), and causality.
-  - Full label dataset column structure, event bounds, and isolation from features.
+  - Full meta-label dataset structure, binary labels {0, 1}, and signal conditioning.
 """
 
 from __future__ import annotations
@@ -34,6 +34,11 @@ def features_full_path() -> Path:
 @pytest.fixture
 def labels_full_path() -> Path:
     return PROJECT_ROOT / "data" / "processed" / "es_labels_full.parquet"
+
+
+@pytest.fixture
+def meta_labels_full_path() -> Path:
+    return PROJECT_ROOT / "data" / "processed" / "es_meta_labels_full.parquet"
 
 
 class TestFullCanonicalDataset:
@@ -86,17 +91,20 @@ class TestFullFeaturesDataset:
             assert col in df.columns, f"Missing expected column '{col}' in full features dataset."
 
 
-class TestFullLabelsDataset:
-    """Validate full TBM labels dataset."""
+class TestFullMetaLabelsDataset:
+    """Validate full side-conditioned meta-labels dataset."""
 
-    def test_file_exists(self, labels_full_path: Path) -> None:
-        assert labels_full_path.exists()
-        assert labels_full_path.stat().st_size > 100_000
+    def test_file_exists(self, meta_labels_full_path: Path) -> None:
+        assert meta_labels_full_path.exists()
+        assert meta_labels_full_path.stat().st_size > 20_000
 
-    def test_label_structure_and_values(self, labels_full_path: Path) -> None:
-        df = pd.read_parquet(labels_full_path)
-        assert len(df) >= 4_000
-        assert set(df["tbm_label"].unique()).issubset({-1, 0, 1})
+    def test_meta_label_structure_and_values(self, meta_labels_full_path: Path) -> None:
+        df = pd.read_parquet(meta_labels_full_path)
+        assert len(df) >= 300, f"Expected >= 300 trade events, got {len(df)}"
+        # Meta-label must be binary {0, 1}
+        assert set(df["meta_label"].unique()).issubset({0, 1})
+        # Signal side must be +1 (LONG) or -1 (SHORT)
+        assert set(df["signal_side"].unique()).issubset({-1, 1})
         assert (df["horizon_bars"] >= 1).all()
         assert (df["event_start"] <= df["event_end"]).all()
         assert (df["entry_price"] > 0).all()

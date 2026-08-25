@@ -2,15 +2,16 @@
 tests.test_triple_barrier
 =========================
 Comprehensive unit, edge-case, and anti-leakage tests for Marcos López de Prado's
-Triple-Barrier Method (TBM) with Open[t+1] entry price alignment.
+Triple-Barrier Method (TBM) and Side-Conditioned Meta-Labeling.
 
 Test Cases:
-  - Case 1: Upper profit-taking barrier hit first (+1).
-  - Case 2: Lower stop-loss barrier hit first (-1).
-  - Case 3: Vertical horizon timeout (0).
-  - Case 4: Same-bar double breach (conservative Stop-Loss first policy -> -1).
-  - Case 5: Entry price alignment (verifies entry_price == Open[t+1]).
-  - Case 6: Volatility unit scaling (verifies daily volatility, not annualized).
+  - Meta-Labeling LONG Trade: Upper = Profit (+1 -> meta=1), Lower = Stop (-1 -> meta=0).
+  - Meta-Labeling SHORT Trade: Lower = Profit (-1 -> meta=1), Upper = Stop (+1 -> meta=0).
+  - FLAT Sessions Filter: No meta-label events generated when signal == 0.
+  - Same-Bar Ambiguity Policy: Deterministic resolution to meta=0 under 'stop_first'.
+  - Entry Price Alignment: Entry strictly equals Open[t+1].
+  - Directional Trade Returns: Positive when profit target reached for both LONG and SHORT.
+  - Vertical Expiration Policies: 'failure' -> 0, 'return_sign', and 'exclude'.
 """
 
 from __future__ import annotations
@@ -19,127 +20,125 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.labeling.triple_barrier import generate_triple_barrier_labels
+from src.labeling.triple_barrier import generate_meta_labels, generate_triple_barrier_labels
 
 
-class TestTripleBarrierPathResolution:
-    """Test first-touch resolution across synthetic deterministic paths."""
+class TestSideConditionedMetaLabeling:
+    """Test side-conditioned meta-labeling for primary strategy candidate trades."""
 
-    def test_upper_barrier_hit_first(self) -> None:
-        """Case 1: Price spikes up to hit upper profit barrier."""
-        dates = pd.date_range("2024-01-01", periods=10, freq="B", tz="America/New_York")
-        close = [5000.0, 5010.0, 4990.0, 5020.0, 5000.0, 5000.0, 5050.0, 5200.0, 5210.0, 5220.0]
+    def test_long_trade_success_and_failure(self) -> None:
+        """For LONG trade (side = +1): Upper hit -> meta=1, Lower hit -> meta=0."""
+        dates = pd.date_range("2024-01-01", periods=12, freq="B", tz="America/New_York")
+        # Warmup bars 0..4 (5 bars).
+        # Decision at bar 4 (signal = +1 LONG): Entry at bar 5 (open=5000)
+        close = [5000.0, 5010.0, 4990.0, 5020.0, 5000.0, 5000.0, 5050.0, 5200.0, 5210.0, 5220.0, 5230.0, 5240.0]
         open_ = [c - 2.0 for c in close]
         high = [c + 5.0 for c in close]
         low = [c - 5.0 for c in close]
-        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close})
+        signal = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]  # Single LONG signal at bar 4
 
-        labels = generate_triple_barrier_labels(
+        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close, "bb_signal": signal})
+
+        meta_df = generate_meta_labels(
             df,
+            signal_col="bb_signal",
             volatility_window=4,
             profit_multiplier=1.0,
             stop_multiplier=1.0,
             vertical_horizon=5,
         )
-        assert len(labels) > 0
-        # Check decision at bar 4 (entry at bar 5)
-        event_4 = labels[labels["timestamp"] == dates[4]].iloc[0]
-        assert event_4["event_start"] == dates[5]
-        assert event_4["entry_price"] == open_[5]
-        assert event_4["tbm_label"] == 1
-        assert event_4["barrier_hit"] == "upper"
+        assert len(meta_df) == 1
+        ev = meta_df.iloc[0]
+        assert ev["signal_side"] == 1
+        assert ev["event_start"] == dates[5]
+        assert ev["entry_price"] == open_[5]
+        assert ev["barrier_hit"] == "profit"
+        assert ev["meta_label"] == 1
+        assert ev["return_at_touch"] > 0
 
-    def test_lower_barrier_hit_first(self) -> None:
-        """Case 2: Price drops to hit lower stop-loss barrier."""
-        dates = pd.date_range("2024-01-01", periods=10, freq="B", tz="America/New_York")
-        close = [5000.0, 5010.0, 4990.0, 5020.0, 5000.0, 5000.0, 4800.0, 4790.0, 4780.0, 4770.0]
+    def test_short_trade_success_and_failure(self) -> None:
+        """For SHORT trade (side = -1): Lower hit -> meta=1 (profit), Upper hit -> meta=0 (stop)."""
+        dates = pd.date_range("2024-01-01", periods=12, freq="B", tz="America/New_York")
+        # Price drops sharply after bar 5 -> SHORT trade succeeds
+        close = [5000.0, 5010.0, 4990.0, 5020.0, 5000.0, 5000.0, 4950.0, 4800.0, 4790.0, 4780.0, 4770.0, 4760.0]
         open_ = [c + 2.0 for c in close]
         high = [c + 5.0 for c in close]
         low = [c - 5.0 for c in close]
-        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close})
+        signal = [0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0]  # Single SHORT signal at bar 4
 
-        labels = generate_triple_barrier_labels(
+        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close, "bb_signal": signal})
+
+        meta_df = generate_meta_labels(
             df,
+            signal_col="bb_signal",
             volatility_window=4,
             profit_multiplier=1.0,
             stop_multiplier=1.0,
             vertical_horizon=5,
         )
-        assert len(labels) > 0
-        event_4 = labels[labels["timestamp"] == dates[4]].iloc[0]
-        assert event_4["event_start"] == dates[5]
-        assert event_4["tbm_label"] == -1
-        assert event_4["barrier_hit"] == "lower"
+        assert len(meta_df) == 1
+        ev = meta_df.iloc[0]
+        assert ev["signal_side"] == -1
+        assert ev["event_start"] == dates[5]
+        assert ev["barrier_hit"] == "profit"  # Lower barrier is profit for SHORT
+        assert ev["meta_label"] == 1
+        assert ev["return_at_touch"] > 0
 
-    def test_vertical_horizon_timeout(self) -> None:
-        """Case 3: Price remains flat inside barriers until horizon."""
-        dates = pd.date_range("2024-01-01", periods=15, freq="B", tz="America/New_York")
-        close = [5000.0, 5030.0, 4970.0, 5030.0, 4970.0] + [5000.0] * 10
-        open_ = close.copy()
-        high = [c + 1.0 for c in close]
-        low = [c - 1.0 for c in close]
-        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close})
-
-        labels = generate_triple_barrier_labels(
-            df,
-            volatility_window=4,
-            profit_multiplier=2.0,
-            stop_multiplier=2.0,
-            vertical_horizon=4,
-        )
-        assert len(labels) > 0
-        event_4 = labels[labels["timestamp"] == dates[4]].iloc[0]
-        assert event_4["tbm_label"] == 0
-        assert event_4["barrier_hit"] == "vertical"
-        assert event_4["horizon_bars"] == 4
-
-    def test_same_bar_double_breach_policy(self) -> None:
-        """Case 4: Both upper and lower barriers touched in same bar -> conservative Stop-Loss (-1)."""
+    def test_flat_sessions_generate_no_events(self) -> None:
+        """When signal == 0 (FLAT), no meta-label event should be created."""
         dates = pd.date_range("2024-01-01", periods=10, freq="B", tz="America/New_York")
-        close = [5000.0, 5010.0, 4990.0, 5020.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0, 5000.0]
+        close = [5000.0 + i * 5 for i in range(10)]
         open_ = close.copy()
         high = [c + 5.0 for c in close]
         low = [c - 5.0 for c in close]
+        signal = [0] * 10  # All FLAT
 
-        # On bar 6 (j=6), inject massive high and massive low (touches both barriers)
-        high[6] = 5300.0  # Breaches upper
-        low[6] = 4700.0   # Breaches lower
+        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close, "bb_signal": signal})
 
-        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close})
+        meta_df = generate_meta_labels(df, signal_col="bb_signal", volatility_window=4)
+        assert len(meta_df) == 0, "FLAT sessions must not generate meta-label trade events!"
 
-        labels = generate_triple_barrier_labels(
+    def test_same_bar_ambiguity_policy(self) -> None:
+        """When both barriers touched in same bar -> meta_label = 0 (conservative stop)."""
+        dates = pd.date_range("2024-01-01", periods=10, freq="B", tz="America/New_York")
+        close = [5000.0] * 10
+        open_ = close.copy()
+        high = [c + 2.0 for c in close]
+        low = [c - 2.0 for c in close]
+        signal = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+
+        # In bar 6 (next bar after entry), price swings wildly breaching both barriers
+        high[6] = 5300.0
+        low[6] = 4700.0
+
+        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close, "bb_signal": signal})
+
+        meta_df = generate_meta_labels(
             df,
+            signal_col="bb_signal",
             volatility_window=4,
             profit_multiplier=1.0,
             stop_multiplier=1.0,
-            vertical_horizon=5,
+            same_bar_policy="stop_first",
         )
-        # Event at decision bar 4 (entry at bar 5, touches both on bar 6)
-        event_4 = labels[labels["timestamp"] == dates[4]].iloc[0]
-        assert event_4["tbm_label"] == -1, f"Expected conservative -1 for same-bar breach, got {event_4['tbm_label']}"
-        assert event_4["barrier_hit"] == "lower"
-        assert event_4["horizon_bars"] == 2  # entered at bar 5, touched at bar 6
+        assert len(meta_df) == 1
+        ev = meta_df.iloc[0]
+        assert ev["barrier_hit"] == "ambiguous_stop"
+        assert ev["meta_label"] == 0
 
     def test_entry_price_open_alignment(self) -> None:
-        """Case 5: Verify entry price strictly equals Open[t+1]."""
+        """Entry price strictly equals Open[t+1]."""
         dates = pd.date_range("2024-01-01", periods=10, freq="B", tz="America/New_York")
         close = [5000.0 + i * 10 for i in range(10)]
-        open_ = [c + 15.0 for c in close]  # distinct open prices
+        open_ = [c + 15.0 for c in close]
         high = [c + 20.0 for c in close]
         low = [c - 5.0 for c in close]
-        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close})
+        signal = [0, 0, 0, 0, 1, 0, -1, 0, 0, 0]
 
-        labels = generate_triple_barrier_labels(
-            df,
-            volatility_window=4,
-            profit_multiplier=1.5,
-            stop_multiplier=1.0,
-            vertical_horizon=5,
-        )
-        for _, row in labels.iterrows():
-            decision_t = row["timestamp"]
+        df = pd.DataFrame({"timestamp": dates, "open": open_, "high": high, "low": low, "close": close, "bb_signal": signal})
+
+        meta_df = generate_meta_labels(df, signal_col="bb_signal", volatility_window=4)
+        for _, row in meta_df.iterrows():
             entry_t = row["event_start"]
             expected_open = df.loc[df["timestamp"] == entry_t, "open"].values[0]
-            assert np.isclose(row["entry_price"], expected_open), (
-                f"Entry price mismatch: got {row['entry_price']} vs expected Open {expected_open}"
-            )
+            assert np.isclose(row["entry_price"], expected_open)

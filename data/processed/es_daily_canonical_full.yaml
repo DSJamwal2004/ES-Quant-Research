@@ -1,7 +1,7 @@
 dataset_name: es_daily_canonical_full
 version: 1.0.0
 status: frozen_canonical_full
-created_at_utc: '2026-08-25T15:38:09.123513+00:00'
+created_at_utc: '2026-08-25T15:43:02.125339+00:00'
 temporal:
   start_timestamp: '2009-05-01 00:00:00-04:00'
   end_timestamp: '2026-08-25 00:00:00-04:00'
@@ -9,6 +9,4 @@ temporal:
   timezone: America/New_York
 artifact:
   file_name: es_daily_canonical_full.parquet
-  file_size_bytes: 163003
   checksum_sha256: a3734c16fdbd50e1ba46cc2deef2abe907fe1796c6655fedc95c77936eecd2a4
-  rows: 4375

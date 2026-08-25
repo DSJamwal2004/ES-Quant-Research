@@ -1,0 +1,8 @@
+dataset_name: es_meta_labels_prototype
+version: 1.0.0
+status: derived_meta_labels_prototype
+created_at_utc: '2026-08-25T15:42:54.135406+00:00'
+methodology: Side-Conditioned Meta-Labeling for Primary Strategy Trades
+signal_strategy: Bollinger Bands (20, 2.0 std)
+checksum_sha256: c7a797eeb511746e2b3b2a034ea106a900d91c65148d6a2d9e715d82bf178f32
+total_trade_events: 1

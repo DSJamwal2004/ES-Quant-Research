@@ -1,0 +1,21 @@
+dataset_name: es_meta_labels_full
+version: 1.0.0
+status: derived_meta_labels_full
+created_at_utc: '2026-08-25T15:43:03.787341+00:00'
+methodology: Side-Conditioned Meta-Labeling for Primary Strategy Trades
+signal_strategy: Bollinger Bands (20, 2.0 std)
+parameters:
+  volatility_window: 20
+  profit_multiplier: 1.5
+  stop_multiplier: 1.0
+  vertical_horizon: 10
+  same_bar_ambiguity_policy: stop_first
+  vertical_barrier_policy: failure
+temporal:
+  total_candidate_trades: 520
+  successful_trades: 13
+  failed_trades: 507
+artifact:
+  file_name: es_meta_labels_full.parquet
+  checksum_sha256: 3625286ddc9641746a0e4b89b6672c1cca907fa94dc14047375e6d9e19b7c5ef
+  file_size_bytes: 54932
