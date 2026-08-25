@@ -2,20 +2,20 @@
 
 ## Version
 
-- Document version: 1.0.0
-- Stage: 0–1 (Data Acquisition Readiness)
-- Status: **DRAFT** — fields subject to revision after first real data inspection
+- Document version: 1.1.0
+- Stage: 1.5 (Data Acquisition & Forensics Completed)
+- Status: **VERIFIED** — Updated with real FirstRate Data and Databento field specifications.
 
 ---
 
 ## Purpose
 
-This document defines the **canonical internal schema** for ES (E-mini S&P 500 Futures) daily data used in ES-Quant-Research. It establishes:
+This document defines the **canonical internal schema** for ES (E-mini S&P 500 Futures) daily and intraday data used in ES-Quant-Research. It establishes:
 
-1. What fields are expected from raw vendor data
-2. How raw vendor fields map to the internal research schema
-3. Validation rules each field must satisfy before entering the pipeline
-4. What is required versus optional
+1. What fields are delivered by vendor datasets (FirstRate Data & Databento)
+2. Exact deterministic transformation rules from raw vendor schemas to canonical research schema
+3. Quality gates and validation rules enforced before data enters `data/processed/`
+4. Distinction between raw immutable storage and derived canonical datasets
 
 This contract governs all data entering `data/processed/`. Raw data in `data/raw/` is preserved as-is.
 
@@ -23,28 +23,18 @@ This contract governs all data entering `data/processed/`. Raw data in `data/raw
 
 ## Canonical Internal Research Schema
 
-The following table defines every field in the canonical ES daily dataset.
-
-> All timestamps represent the **session close** time unless otherwise noted.
+The canonical schema represents clean, typed, timezone-aware market observations for ES futures research.
 
 | Field | Required | Source | Internal Type | Timezone | Unit | Validation Rule |
 |---|---|---|---|---|---|---|
 | `timestamp` | ✅ Required | Vendor | `datetime64[ns, America/New_York]` | America/New_York | — | Unique, ascending, non-null, trading-day aligned |
-| `open` | ✅ Required | Vendor | `float64` | — | Index points | > 0, non-null, finite, high ≥ open ≥ low |
-| `high` | ✅ Required | Vendor | `float64` | — | Index points | > 0, non-null, finite, high ≥ open, high ≥ close, high ≥ low |
-| `low` | ✅ Required | Vendor | `float64` | — | Index points | > 0, non-null, finite, low ≤ open, low ≤ close, low ≤ high |
-| `close` | ✅ Required | Vendor | `float64` | — | Index points | > 0, non-null, finite, high ≥ close ≥ low |
-| `volume` | ⚠️ Expected | Vendor | `int64` | — | Contracts | ≥ 0, non-null if present; WARNING if absent |
-| `open_interest` | 🔵 Optional | Vendor | `int64` | — | Contracts | ≥ 0 if present |
-| `contract` | 🔵 Optional | Vendor | `str` | — | — | CME ticker (e.g. ESH24, ESZ24) |
-
-### Legend
-
-| Symbol | Meaning |
-|---|---|
-| ✅ Required | Pipeline will reject data without this field |
-| ⚠️ Expected | Warning issued if absent; pipeline may continue |
-| 🔵 Optional | Included when available; not required for research |
+| `open` | ✅ Required | Vendor | `float64` | — | Index points ($0.25 tick) | > 0, non-null, finite, high ≥ open ≥ low |
+| `high` | ✅ Required | Vendor | `float64` | — | Index points ($0.25 tick) | > 0, non-null, finite, high ≥ open, high ≥ close, high ≥ low |
+| `low` | ✅ Required | Vendor | `float64` | — | Index points ($0.25 tick) | > 0, non-null, finite, low ≤ open, low ≤ close, low ≤ high |
+| `close` | ✅ Required | Vendor | `float64` | — | Index points ($0.25 tick) | > 0, non-null, finite, high ≥ close ≥ low (CME Settlement) |
+| `volume` | ⚠️ Expected | Vendor | `int64` | — | Contracts | ≥ 0, non-null; WARNING if absent |
+| `open_interest` | 🔵 Optional | Vendor | `int64` | — | Contracts | ≥ 0 if present (published T+1 by CME) |
+| `contract` | 🔵 Optional | Vendor | `str` | — | — | CME ticker (e.g. `ESH24`, `ESM24`, `ES1!`) |
 
 ---
 
@@ -53,126 +43,64 @@ The following table defines every field in the canonical ES daily dataset.
 | Attribute | Value |
 |---|---|
 | Exchange | CME (Chicago Mercantile Exchange) |
-| Bloomberg ticker | ES1! (continuous) |
-| Contract multiplier | $50 per index point |
-| Tick size | 0.25 index points |
-| Tick value | $12.50 per tick |
-| Trading hours | CME Globex: Sunday–Friday 17:00–16:00 CT (23:00–22:00 ET) |
-| Settlement | Cash settled to S&P 500 index |
+| Bloomberg ticker | `ES1!` (continuous) / `ESH24`, `ESM24`, `ESU24`, `ESZ24` (quarterly) |
+| Contract multiplier | $50.00 per index point |
+| Tick size | 0.25 index points ($12.50 per tick per contract) |
+| Trading hours | CME Globex: Sunday 18:00 to Friday 17:00 ET (Daily break: 17:00–18:00 ET) |
+| Settlement | Cash settled to S&P 500 Index special opening quotation (SOQ) on 3rd Friday |
 | Quarterly expiry cycle | March (H), June (M), September (U), December (Z) |
 
-> **Note:** Daily OHLCV data represents the **regular trading session** (09:30–16:00 ET) unless the vendor specifies otherwise. Verify with provider documentation before ingestion.
+---
+
+## Verified Vendor Field Mappings
+
+### 1. FirstRate Data (Primary Provider)
+
+Verified against official FirstRate ES dataset sample (`data/raw/firstrate/`):
+
+| Vendor Column | Vendor Format | Internal Column | Transformation Rule |
+|---|---|---|---|
+| `timestamp` | `YYYY-MM-DD` (1D) or `YYYY-MM-DD HH:MM:SS` (intraday) | `timestamp` | Parse string to `datetime64[ns]`, localise as `America/New_York` |
+| `open` | Float (e.g. `7776.75`) | `open` | Direct cast to `float64` |
+| `high` | Float (e.g. `7798.00`) | `high` | Direct cast to `float64` |
+| `low` | Float (e.g. `7763.00`) | `low` | Direct cast to `float64` |
+| `close` | Float (e.g. `7776.75`) | `close` | Direct cast to `float64` (represents CME Official Settlement Price on 1D) |
+| `volume` | Integer (e.g. `923190`) | `volume` | Direct cast to `int64` (CME Total Cleared Volume on 1D) |
+| `open interest` | Integer (e.g. `2069808`) | `open_interest` | Strip space, cast to `int64` (0 on latest date prior to clearing run) |
+
+### 2. Databento (Validation Provider)
+
+Verified against Databento CME Globex MDP 3.0 (`GLBX.MDP3`):
+
+| Vendor Field | Vendor Format | Internal Column | Transformation Rule |
+|---|---|---|---|
+| `ts_event` | Nanosecond UNIX epoch integer (UTC) | `timestamp` | Parse nanosecond timestamp in UTC, convert timezone to `America/New_York` |
+| `open` | Fixed-precision int nanounits | `open` | Divide by $10^9$ if `int64` > 1e6; else direct `float64` |
+| `high` | Fixed-precision int nanounits | `high` | Divide by $10^9$ if `int64` > 1e6; else direct `float64` |
+| `low` | Fixed-precision int nanounits | `low` | Divide by $10^9$ if `int64` > 1e6; else direct `float64` |
+| `close` | Fixed-precision int nanounits | `close` | Divide by $10^9$ if `int64` > 1e6; else direct `float64` |
+| `volume` | Integer | `volume` | Direct cast to `int64` |
 
 ---
 
-## Raw Vendor Data vs. Canonical Internal Schema
+## Continuous Contract Adjustment Decision
 
-These are intentionally separate concepts.
-
-### Raw vendor data
-
-- Stored in `data/raw/` in original vendor format (CSV, ZIP, DBN, etc.)
-- **Never modified in place** (see `reports/data_policy.md`)
-- May use different column names, timezones, or units than the internal schema
-- Stored with a sidecar metadata YAML file recording download date, checksum, and provenance
-
-### Canonical internal schema
-
-- The normalised form produced by the provider's `load()` method
-- Stored in `data/processed/` as Apache Parquet (compressed, typed)
-- Always uses the column names and types defined in this document
-- Always uses `America/New_York` timestamps (or UTC with explicit note)
-- Always passes the `validate_ohlcv()` quality gate before being written
-
----
-
-## Vendor Field Mapping (TBD after first data inspection)
-
-> ⚠️ The following mappings are **hypothetical** until actual vendor files have been inspected. Update this table after downloading the first real dataset.
-
-### FirstRate (Primary Provider)
-
-| Vendor Column | Internal Column | Transformation |
+| Variant | Methodology | Recommendation for Research |
 |---|---|---|
-| TBD | `timestamp` | Parse to datetime, localise to `America/New_York` |
-| TBD | `open` | Cast to float64 |
-| TBD | `high` | Cast to float64 |
-| TBD | `low` | Cast to float64 |
-| TBD | `close` | Cast to float64 |
-| TBD | `volume` | Cast to int64 |
-| TBD | `open_interest` | Cast to int64 (if available) |
-
-### Databento (Validation Provider)
-
-| Vendor Column | Internal Column | Transformation |
-|---|---|---|
-| `ts_event` | `timestamp` | Nanosecond UTC → localise to `America/New_York` |
-| `open` | `open` | Divide by 1e9 (Databento stores scaled integers) |
-| `high` | `high` | Divide by 1e9 |
-| `low` | `low` | Divide by 1e9 |
-| `close` | `close` | Divide by 1e9 |
-| `volume` | `volume` | Direct |
-
-> **Note:** Databento price scaling must be confirmed against actual `.dbn` files.
+| **Ratio-Adjusted** | Multiplies historical prices by $(P_{\text{new}} / P_{\text{old}})$ across rolls | **RECOMMENDED FOR ML & TECHNICAL FEATURES** (preserves % returns, avoids negative prices) |
+| **Absolute-Adjusted** | Adds $(P_{\text{new}} - P_{\text{old}})$ shift across rolls | Useful for dollar-denominated fixed P&L calculation; risks distortion over 18-year horizon |
+| **Unadjusted** | Raw front-month prices without adjustment | Required for roll analysis and realistic execution price levels |
 
 ---
 
-## Continuous Contract Adjustment
+## Quality Gates Enforced by `src/data/validation.py`
 
-ES futures expire quarterly. A continuous contract is formed by stitching together successive front-month contracts. The method of stitching matters enormously for strategy research.
-
-| Adjustment Method | Description | Suitability |
-|---|---|---|
-| **Back-adjusted** (Panama Canal) | Shift historical prices backward at each roll to eliminate price gaps | ✅ Preferred for returns-based analysis |
-| **Unadjusted** | Raw prices; gaps at rolls | ❌ Do not use for returns computation |
-| **Ratio-adjusted** | Multiply historical prices by ratio at each roll | Acceptable alternative |
-
-> **Decision:** Use **back-adjusted** continuous contracts for all research. Verify the adjustment method used by FirstRate before ingestion.
-
----
-
-## Validation Module Reference
-
-The data quality validation module is located at:
-
-```
-src/data/validation.py
-```
-
-The primary entry point is:
-
-```python
-from src.data.validation import validate_ohlcv
-report = validate_ohlcv(df, source_label="firstrate")
-report.print_summary()
-if not report.passed:
-    raise ValueError("Data failed validation")
-```
-
-### Quality gates enforced by `validate_ohlcv()`
-
-1. Required columns present
-2. No duplicate timestamps
-3. Timestamps sorted ascending
-4. No null values in OHLC columns
-5. OHLC ordering: high ≥ open ≥ low, high ≥ close ≥ low, high ≥ low
-6. No non-positive prices (zero or negative)
-7. No negative volume
-8. No infinite values in any numeric column
-9. No gaps exceeding 14 calendar days (configurable)
-
----
-
-## Open Questions (resolve at data ingestion)
-
-- [ ] What exact column names does FirstRate use for daily ES data?
-- [ ] Does FirstRate provide back-adjusted or unadjusted continuous contracts?
-- [ ] Does FirstRate provide open interest in the daily dataset?
-- [ ] What is the timezone of FirstRate timestamps (UTC, ET, or exchange local)?
-- [ ] Does Databento's OHLCV-1D schema include open interest?
-- [ ] Does the daily data represent RTH (09:30–16:00) or Globex (23:00–22:00)?
-- [ ] What are the exact roll dates and adjustment factors used?
-
----
-
-*This document must be updated whenever the first real ES dataset is ingested. Do not promote raw data assumptions to production code without verifying them against actual files.*
+1. **Required columns present**: `timestamp, open, high, low, close`
+2. **Duplicate timestamps**: Zero duplicate timestamps permitted
+3. **Time order**: Strictly monotonic ascending by timestamp
+4. **Missing prices**: 0 nulls permitted in OHLC
+5. **OHLC consistency**: `high >= open`, `high >= close`, `low <= open`, `low <= close`, `high >= low`
+6. **Non-positive prices**: Zero or negative price values strictly forbidden
+7. **Negative volume**: Volume < 0 strictly forbidden
+8. **Infinite values**: `inf` or `-inf` strictly forbidden
+9. **Time gaps**: Gaps > 14 calendar days flagged for manual review

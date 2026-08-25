@@ -148,10 +148,10 @@ def check_configs(project_root: Path, failures: list[str]) -> None:
             sys.path.insert(0, str(project_root))
         from src.data.config_loader import load_project_config, load_data_sources_config
         cfg = load_project_config()
-        print(_ok(f"project.yaml loaded — project: {cfg.get('project', {}).get('name', 'UNKNOWN')}"))
+        print(_ok(f"project.yaml loaded -- project: {cfg.get('project', {}).get('name', 'UNKNOWN')}"))
         ds = load_data_sources_config()
         market_status = ds.get("market", {}).get("status", "UNKNOWN")
-        print(_ok(f"data_sources.yaml loaded — market status: {market_status}"))
+        print(_ok(f"data_sources.yaml loaded -- market status: {market_status}"))
     except Exception as exc:
         print(_fail(f"Config loading failed: {exc}"))
         failures.append(f"Config loading error: {exc}")
@@ -161,7 +161,7 @@ def check_configs(project_root: Path, failures: list[str]) -> None:
     if env_file.exists():
         print(_ok(".env file present (credentials available)"))
     else:
-        print(_info(".env file not present. Copy .env.example → .env to add credentials."))
+        print(_info(".env file not present. Copy .env.example -> .env to add credentials."))
 
 
 def check_data_dirs(project_root: Path, failures: list[str]) -> None:
@@ -180,11 +180,11 @@ def check_data_dirs(project_root: Path, failures: list[str]) -> None:
                 test_file = path / ".write_test"
                 test_file.touch()
                 test_file.unlink()
-                print(_ok(f"{label}/ — exists and writable"))
+                print(_ok(f"{label}/ -- exists and writable"))
             except OSError:
-                print(_warn(f"{label}/ — exists but NOT writable"))
+                print(_warn(f"{label}/ -- exists but NOT writable"))
         else:
-            print(_fail(f"{label}/ — does NOT exist"))
+            print(_fail(f"{label}/ -- does NOT exist"))
             failures.append(f"Data directory missing: {label}")
 
     # raw/ is gitignored — just note its status
@@ -192,15 +192,15 @@ def check_data_dirs(project_root: Path, failures: list[str]) -> None:
         raw_files = list(raw_dir.rglob("*"))
         data_files = [f for f in raw_files if f.is_file() and not f.name.startswith(".")]
         print(_info(
-            f"data/raw/ — exists ({len(data_files)} data files found). "
+            f"data/raw/ -- exists ({len(data_files)} data files found). "
             f"{'ES data present.' if any('ES' in f.name or 'es' in f.name.lower() for f in data_files) else 'No ES data files found yet.'}"
         ))
     else:
-        print(_info("data/raw/ — does not exist yet (will be created on first download)"))
+        print(_info("data/raw/ -- does not exist yet (will be created on first download)"))
 
 
 def check_packages(failures: list[str]) -> None:
-    _section("Installed Packages (Stage 0–1 baseline)")
+    _section("Installed Packages (Stage 0-1.5 baseline)")
     packages = [
         "numpy",
         "pandas",
@@ -211,6 +211,8 @@ def check_packages(failures: list[str]) -> None:
         "scikit-learn",
         "matplotlib",
         "plotly",
+        "databento",
+        "databento-dbn",
         "jupyter",
         "pytest",
         "python-dotenv",
@@ -245,8 +247,8 @@ def check_src_imports(project_root: Path, failures: list[str]) -> None:
         ("src.data.logger", "logger"),
         ("src.data.validation", "validation module"),
         ("src.data.providers.base", "base provider"),
-        ("src.data.providers.firstrate", "firstrate stub"),
-        ("src.data.providers.databento", "databento stub"),
+        ("src.data.providers.firstrate", "firstrate provider"),
+        ("src.data.providers.databento", "databento provider"),
     ]
     for module_name, description in modules_to_test:
         try:

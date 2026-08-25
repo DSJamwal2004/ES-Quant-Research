@@ -140,9 +140,9 @@ class ValidationReport:
 
     def print_summary(self) -> None:
         """Print a human-readable validation summary to stdout."""
-        status = "✅ PASSED" if self.passed else "❌ FAILED"
+        status = "[PASSED]" if self.passed else "[FAILED]"
         print(f"\n{'=' * 60}")
-        print(f"  ES Data Validation Report — {status}")
+        print(f"  ES Data Validation Report -- {status}")
         print(f"{'=' * 60}")
         print(f"  Rows examined : {self.row_count:,}")
         print(f"  Columns       : {self.col_count}")

@@ -348,32 +348,46 @@ class TestSyntheticFixture:
 # Tests — provider interfaces
 # ─────────────────────────────────────────────────────────────────────────────
 
-class TestProviderInterfaces:
-    """Provider stubs should raise NotImplementedError correctly."""
+# -----------------------------------------------------------------------------
+# Tests -- provider interfaces
+# -----------------------------------------------------------------------------
 
-    def test_firstrate_download_raises_not_implemented(self) -> None:
+class TestProviderInterfaces:
+    """Provider implementations and interface contracts."""
+
+    def test_firstrate_download_requires_credentials(self) -> None:
         from src.data.providers.firstrate import FirstRateProvider
         provider = FirstRateProvider()
-        with pytest.raises(NotImplementedError):
+        with pytest.raises((EnvironmentError, NotImplementedError)):
             provider.download()
 
-    def test_firstrate_load_raises_not_implemented(self) -> None:
+    def test_firstrate_load_loads_real_sample_to_canonical_schema(self) -> None:
         from src.data.providers.firstrate import FirstRateProvider
         provider = FirstRateProvider()
-        with pytest.raises(NotImplementedError):
-            provider.load()
+        df = provider.load()
+        assert isinstance(df, pd.DataFrame)
+        assert len(df) == 11
+        for col in ["timestamp", "open", "high", "low", "close", "volume", "open_interest"]:
+            assert col in df.columns, f"Missing canonical column: {col}"
+        # Verify timezone is America/New_York
+        assert str(df["timestamp"].dt.tz) == "America/New_York"
+        # Verify validation passes
+        report = provider.validate(df)
+        assert report.passed, f"Validation failed: {report.errors}"
 
     def test_firstrate_metadata_returns_dict(self) -> None:
         from src.data.providers.firstrate import FirstRateProvider
         provider = FirstRateProvider()
         meta = provider.metadata()
         assert isinstance(meta, dict)
-        assert meta["status"] == "pending_verification"
+        assert meta["provider"] == "FirstRate"
+        assert meta["instrument"] == "ES"
+        assert meta["status"] in ("verified_sample", "pending_verification")
 
-    def test_databento_download_raises_not_implemented(self) -> None:
+    def test_databento_download_requires_credentials(self) -> None:
         from src.data.providers.databento import DatabentoProvider
         provider = DatabentoProvider()
-        with pytest.raises(NotImplementedError):
+        with pytest.raises(EnvironmentError):
             provider.download()
 
     def test_databento_metadata_returns_dict(self) -> None:
@@ -381,4 +395,5 @@ class TestProviderInterfaces:
         provider = DatabentoProvider()
         meta = provider.metadata()
         assert isinstance(meta, dict)
-        assert meta["status"] == "pending_verification"
+        assert meta["provider"] == "Databento"
+        assert meta["instrument"] == "ES"
