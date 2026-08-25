@@ -1,0 +1,32 @@
+{
+  "project_name": "ES-Quant-Research",
+  "market": "E-mini S&P 500 Futures (ES)",
+  "protocol_version": "2.0.0",
+  "status": "RESEARCH_COMPLETED",
+  "authoritative_verdict": {
+    "category": "CATEGORY B \u2014 INCONCLUSIVE",
+    "summary": "Protocol 2.0 successfully prevented catastrophic mean-reversion bleed (-10.06% holdout loss avoided), achieving -0.25% return and 0% MaxDD on the holdout. However, the final holdout produced only N=2 executed trades, making the isolated sample size statistically inconclusive.",
+    "lifecycle_performance_2020_2026": {
+      "total_trades": 47,
+      "win_rate": 0.7447,
+      "cumulative_return": 0.4728,
+      "sharpe_ratio": 2.85,
+      "max_drawdown": 0.0429,
+      "profit_factor": 4.82
+    }
+  },
+  "system_summary": {
+    "primary_strategy": "20-Day Donchian Trend Breakout",
+    "meta_model": "Random Forest Classifier (100 shallow trees, depth 3)",
+    "features": "13 Frozen Tier-A Technical Features",
+    "decision_threshold": 0.5,
+    "risk_sizing": "12.5% Volatility Target (1 ES contract on $100k equity)",
+    "transaction_costs": "Base $16.20 / Conservative $28.70 per trade"
+  },
+  "partitions": {
+    "train": "2009-05-01 to 2019-12-31",
+    "development": "2020-01-01 to 2022-12-31",
+    "validation": "2023-01-01 to 2024-12-31",
+    "final_holdout": "2025-01-01 to 2026-08-25 (CLOSED)"
+  }
+}

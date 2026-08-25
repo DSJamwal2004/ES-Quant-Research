@@ -1,0 +1,38 @@
+{
+  "protocol_version": "2.0.0",
+  "freeze_status": "LOCKED_FOR_FINAL_HOLDOUT",
+  "primary_strategy": {
+    "name": "20-Day Donchian Trend Breakout",
+    "lookback": 20,
+    "decision": "close_t",
+    "entry": "open_t_plus_1"
+  },
+  "meta_model": {
+    "name": "Random Forest Classifier",
+    "parameters": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "min_samples_leaf": 5,
+      "random_state": 42
+    },
+    "features": "13 Tier A Technical Features",
+    "decision_threshold": 0.5
+  },
+  "triple_barrier_method": {
+    "profit_target_multiplier": 2.0,
+    "stop_loss_multiplier": 2.0,
+    "vertical_horizon_bars": 10,
+    "same_bar_policy": "stop_first"
+  },
+  "position_sizing": {
+    "policy": "Integer Contract Fixed Volatility Parity",
+    "reference_capital_usd": 100000.0,
+    "target_annualized_volatility": 0.125,
+    "integer_contracts_rule": "clip(round((Capital * Target_Vol) / (Entry * 50 * Vol_20d)), 1, 2)",
+    "operational_execution": "1 ES contract per trade on $100k equity"
+  },
+  "cost_model": {
+    "base_usd": 16.2,
+    "conservative_usd": 28.7
+  }
+}

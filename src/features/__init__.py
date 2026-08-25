@@ -28,6 +28,12 @@ from src.features.signals import (
     generate_bollinger_signals,
     add_baseline_signals,
 )
+from src.features.tier_a import (
+    TIER_A_FEATURE_NAMES,
+    get_tier_a_feature_names,
+    compute_tier_a_features,
+    extract_tier_a_features,
+)
 
 __all__ = [
     "compute_simple_returns",
@@ -48,4 +54,8 @@ __all__ = [
     "add_volatility_features",
     "generate_bollinger_signals",
     "add_baseline_signals",
+    "TIER_A_FEATURE_NAMES",
+    "get_tier_a_feature_names",
+    "compute_tier_a_features",
+    "extract_tier_a_features",
 ]

@@ -1,0 +1,84 @@
+{
+  "version": "2.0.0",
+  "tier_a_features_count": 13,
+  "features": [
+    {
+      "name": "return_1d",
+      "category": "returns",
+      "formula": "Close[t]/Close[t-1] - 1",
+      "description": "1-day simple return"
+    },
+    {
+      "name": "return_5d",
+      "category": "momentum",
+      "formula": "Close[t]/Close[t-5] - 1",
+      "description": "5-day price momentum"
+    },
+    {
+      "name": "return_20d",
+      "category": "momentum",
+      "formula": "Close[t]/Close[t-20] - 1",
+      "description": "20-day price momentum"
+    },
+    {
+      "name": "dist_sma_20",
+      "category": "trend",
+      "formula": "(Close - SMA_20)/SMA_20",
+      "description": "Distance from 20-day mean"
+    },
+    {
+      "name": "dist_sma_50",
+      "category": "trend",
+      "formula": "(Close - SMA_50)/SMA_50",
+      "description": "Distance from 50-day mean"
+    },
+    {
+      "name": "bb_pct_b",
+      "category": "bollinger",
+      "formula": "(Close - Lower)/(Upper - Lower)",
+      "description": "Bollinger %B relative position"
+    },
+    {
+      "name": "bb_bandwidth",
+      "category": "bollinger",
+      "formula": "(Upper - Lower)/Middle",
+      "description": "Bollinger bandwidth squeeze"
+    },
+    {
+      "name": "rsi_14",
+      "category": "oscillator",
+      "formula": "Wilder smoothed RSI_14",
+      "description": "14-day Relative Strength Index"
+    },
+    {
+      "name": "macd_hist",
+      "category": "momentum",
+      "formula": "MACD_12_26 - Signal_9",
+      "description": "MACD momentum histogram"
+    },
+    {
+      "name": "vol_realized_20d",
+      "category": "volatility",
+      "formula": "20d std of log returns",
+      "description": "Realized daily price volatility"
+    },
+    {
+      "name": "vol_ewma_annualized",
+      "category": "volatility",
+      "formula": "EWMA lambda=0.94 annualized",
+      "description": "RiskMetrics responsive volatility"
+    },
+    {
+      "name": "natr_14",
+      "category": "volatility",
+      "formula": "ATR_14 / Close * 100",
+      "description": "Normalized Average True Range"
+    },
+    {
+      "name": "vol_ratio_20",
+      "category": "volume",
+      "formula": "Volume / SMA_20(Volume)",
+      "description": "Relative volume participation"
+    }
+  ]
+}

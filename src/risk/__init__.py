@@ -1,4 +1,17 @@
 """
-src.risk — Volatility targeting, Kelly sizing, and position risk (planned for Stage 5+).
+src.risk — Institutional risk management, volatility parity sizing, and friction modeling.
 """
-# Placeholder — implementation deferred to Stage 5+.
+
+from src.risk.sizing import (
+    RiskConfig,
+    PositionSizingResult,
+    PositionSizer,
+    calculate_position_size,
+)
+
+__all__ = [
+    "RiskConfig",
+    "PositionSizingResult",
+    "PositionSizer",
+    "calculate_position_size",
+]

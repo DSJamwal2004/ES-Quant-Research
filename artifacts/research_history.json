@@ -1,0 +1,44 @@
+{
+  "stages": [
+    {
+      "stage": "Stage 0 & 1",
+      "title": "Environment, Data Engineering & Verification",
+      "milestone": "Canonical continuous daily ES dataset constructed (4,375 sessions across 2009-2026). Data quality contracts and validation suite verified."
+    },
+    {
+      "stage": "Stage 2A-2E",
+      "title": "Deterministic Features & Research Protocol 1.0 Freeze",
+      "milestone": "Engineered 42 features across trend, momentum, volatility, and volume. Standardized side-conditioned Triple-Barrier labeling and temporal partitions."
+    },
+    {
+      "stage": "Stage 3A-3D",
+      "title": "Protocol 1.0 ML Baselines & Regime Stress Audit",
+      "milestone": "Evaluated Logistic, RF, and XGBoost on fixed Bollinger 20/2.0 strategy. Proved that Bollinger mean-reversion hypothesis is structurally flawed on daily ES futures (-28.4% in-sample return, persistent negative drift). Protocol 1.0 formally closed."
+    },
+    {
+      "stage": "Stage 4A & 4A.5",
+      "title": "Protocol 2.0 Primary Strategy Research & Selection Audit",
+      "milestone": "Evaluated 5 alternative strategy hypotheses on Train+Dev only. Discovered that 20-Day Donchian Breakout provides standalone positive expectancy (+95.1% return, Sharpe 1.07, 56.8% win rate). Proved parameter invariance across lookbacks 10d to 50d. Protocol 2.0 frozen."
+    },
+    {
+      "stage": "Stage 4B",
+      "title": "Protocol 2.0 Meta-Labeling & ML Baselines",
+      "milestone": "Random Forest meta-model pruned 11 bad trades on Validation (2023-2024), lifting win rate from 50.0% to 66.7% and converting negative baseline (-0.88%) into positive return (+2.68%)."
+    },
+    {
+      "stage": "Stage 4C",
+      "title": "Probability Calibration, Thresholding & Volatility Sizing",
+      "milestone": "Derived analytical break-even probability P*=45.44%. Froze tau=0.50 threshold and 12.5% volatility-targeted position sizing."
+    },
+    {
+      "stage": "Stage 4D",
+      "title": "Multi-Regime Stress Testing & Sizing Dimensional Audit",
+      "milestone": "Corrected position sizing math into executable integer ES contracts. Proved resilience under 3-tick slippage ($53.70/trade) and confirmed regime stability across all volatility/yield curve states."
+    },
+    {
+      "stage": "Stage 5",
+      "title": "Final Out-of-Sample Holdout Evaluation (One-Time Read)",
+      "milestone": "Single authoritative evaluation on 2025-2026 holdout. Prevented Protocol 1.0's -10.06% drawdown (-0.25% return, 0% MaxDD). Classified as Category B Inconclusive due to N=2 trade count. Research permanently frozen."
+    }
+  ]
+}

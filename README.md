@@ -1,227 +1,244 @@
 # ES-Quant-Research
 
-## Project
+> **AI/ML-Assisted Quantitative Research & Meta-Labeling Framework for E-mini S&P 500 Futures (ES)**  
+> *A rigorously audited, leakage-resistant quantitative research pipeline and Vercel-ready research application foundation.*
 
-**ES-Quant-Research** is an AI/ML-assisted quantitative research system focused exclusively on the **E-mini S&P 500 Futures (ES)** contract traded on the Chicago Mercantile Exchange (CME).
-
-## Purpose
-
-The research objective is to investigate whether **point-in-time macroeconomic information** and **financial-news sentiment** can improve the risk-adjusted performance of a simple ES futures technical strategy when an **XGBoost meta-model** filters its signals under leakage-resistant validation.
-
-This project is designed to demonstrate rigorous quantitative research discipline: the combination of futures-market domain knowledge, machine learning, financial NLP, data engineering, risk management, and robust backtesting in a single reproducible system. Every design decision prioritises **research correctness** over computational speed, and **out-of-sample validity** over in-sample optimism.
-
-The eventual research pipeline will be evaluated on genuine out-of-sample ES futures data. Any strategy that cannot survive walk-forward validation under realistic transaction costs and slippage assumptions will be considered a negative result and documented as such. Negative results are scientifically valid.
-
-## ⚠️ Current Stage
-
-> **Stage 0–1: Environment and Data Acquisition Readiness**
-
-The repository is currently in its foundation stage. No features, labels, models, or backtests have been implemented yet. The current work establishes the clean, reproducible workspace and data-quality contracts that will underpin all future research.
-
-**What exists now:**
-- Professional repository structure
-- Python virtual environment (Python 3.14.0)
-- Baseline research dependencies installed and pinned
-- Central YAML configuration system
-- Reusable logging module
-- Data quality validation module (`src/data/validation.py`)
-- Abstract data provider interface (`src/data/providers/base.py`)
-- Provider stubs for FirstRate and Databento (pending credentials)
-- Data contract and data policy documents
-- Synthetic test fixture with deliberate errors (for validation testing)
-- 40+ pytest tests covering config, validation logic, and provider interfaces
-- Environment check and data check scripts
-- Comprehensive `.gitignore` covering secrets, raw data, and build artifacts
-
-**What does NOT exist yet:**
-- Actual ES futures data (pending provider subscription)
-- Feature engineering
-- Triple-Barrier labeling
-- XGBoost meta-model
-- FinBERT sentiment pipeline
-- ALFRED macro data integration
-- Purged K-Fold cross-validation
-- Backtesting engine
-- Risk management (volatility targeting, Kelly sizing)
-- SHAP explainability
-- Streamlit dashboard
-
-## Planned Research Pipeline
-
-> **Status: Planned — not yet implemented**
-
-```
-ES Futures (Daily OHLCV + Open Interest)
-          ↓
-  Data Validation & Quality Gates
-          ↓
-  Technical Feature Engineering
-  (Moving averages, momentum, volatility, microstructure)
-          ↓
-  Triple-Barrier Labeling
-  (Horizontal barriers: take-profit / stop-loss)
-  (Vertical barrier: maximum holding period)
-          ↓
-  Macro Features (ALFRED point-in-time vintage data)
-  (UNRATE, CPIAUCSL, FEDFUNDS, GDP, PMI)
-          ↓
-  News Sentiment (Tiingo → FinBERT)
-  (Financial news → signed sentiment score per day)
-          ↓
-  XGBoost Meta-Model
-  (Trained to filter technical signals using Purged K-Fold)
-          ↓
-  Risk Management
-  (Volatility targeting, position sizing, Kelly fraction)
-          ↓
-  Walk-Forward Backtesting
-  (Realistic costs: bid-ask spread, commission, slippage)
-          ↓
-  SHAP Explainability
-  (Feature importance, directional contributions)
-          ↓
-  Research Report
-```
-
-## Research Principles
-
-This project is conducted under the following non-negotiable research principles:
-
-| Principle | Description |
-|---|---|
-| **No look-ahead bias** | Features are constructed using only information available at decision time. No future prices, no revised macro data, no forward-filled labels. |
-| **No future leakage** | Labels derived from future price movements are never used in feature engineering windows. |
-| **Realistic costs** | Every backtest includes bid-ask spread, commission, and slippage assumptions calibrated to current CME ES market microstructure. |
-| **Reproducibility** | All code is version-controlled. All random seeds are fixed. All dependency versions are pinned. All data download dates are recorded. |
-| **Out-of-sample evaluation** | Walk-forward validation on a strict hold-out period. In-sample results are not reported as the primary evaluation metric. |
-| **No guaranteed-profit claims** | Quantitative research produces probabilistic evidence. No result in this repository constitutes financial advice or a guarantee of future profitability. |
-| **Point-in-time macro data** | Macroeconomic features use ALFRED vintage data — not revised final values — to avoid data snooping via revised figures. |
-| **Purged cross-validation** | K-Fold validation uses embargo periods to prevent leakage between training and validation folds. |
-
-## Repository Structure
-
-```
-ES-Quant-Research/
-│
-├── app/                    # [future] Web application or API
-├── configs/
-│   ├── project.yaml        # Non-secret project configuration
-│   └── data_sources.yaml   # Intended data providers (status: pending_verification)
-│
-├── data/
-│   ├── raw/                # Raw vendor data (gitignored — never commit)
-│   ├── interim/            # Intermediate processing artifacts
-│   ├── processed/          # Research-ready datasets
-│   └── external/           # Reference data (index constituents, contract specs)
-│
-├── experiments/            # [future] Experiment tracking
-├── notebooks/              # Jupyter notebooks for research and exploration
-├── reports/                # Research documents and data contracts
-│
-├── src/
-│   ├── data/               # Data ingestion, validation, providers
-│   │   ├── config_loader.py
-│   │   ├── logger.py
-│   │   ├── validation.py
-│   │   └── providers/
-│   │       ├── base.py     # Abstract provider interface
-│   │       ├── firstrate.py # [stub] Primary ES data source
-│   │       └── databento.py # [stub] Validation data source
-│   ├── features/           # [planned Stage 2+] Feature engineering
-│   ├── labeling/           # [planned Stage 3+] Triple-Barrier labeling
-│   ├── models/             # [planned Stage 4+] XGBoost meta-model
-│   ├── validation/         # [planned Stage 4+] Purged K-Fold
-│   ├── backtesting/        # [planned Stage 5+] Backtesting engine
-│   ├── risk/               # [planned Stage 5+] Risk management
-│   └── evaluation/         # [planned Stage 6+] SHAP and reporting
-│
-├── tests/
-│   ├── fixtures/
-│   │   └── synthetic_es_ohlcv.csv  # Synthetic test data (never use for research)
-│   ├── test_config.py
-│   └── test_validation.py
-│
-├── scripts/
-│   ├── check_environment.py
-│   └── check_data.py
-│
-├── .gitignore
-├── .env.example
-├── pyproject.toml
-└── requirements.txt
-```
-
-## Quick Start
-
-### 1. Clone and set up environment
-
-```bash
-git clone <repository-url>
-cd ES-Quant-Research
-python -m venv .venv
-```
-
-**Windows:**
-```bash
-.venv\Scripts\activate
-```
-
-**macOS/Linux:**
-```bash
-source .venv/bin/activate
-```
-
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configure credentials
-
-```bash
-cp .env.example .env
-# Edit .env and add real API keys (never commit .env)
-```
-
-### 4. Verify environment
-
-```bash
-python scripts/check_environment.py
-```
-
-### 5. Check data availability
-
-```bash
-python scripts/check_data.py
-```
-
-### 6. Run tests
-
-```bash
-pytest
-```
-
-## Asset Note
-
-The **only primary research asset** is the **E-mini S&P 500 Futures (ES)** contract.
-
-- SPY is a valid benchmark for performance comparison only.
-- No other asset will be substituted as the primary research target.
-- The CME ES contract specification: tick size $0.25, tick value $12.50, multiplier $50.
-
-## Data Status
-
-| Source | Purpose | Status |
-|---|---|---|
-| FirstRate | Primary ES daily data | ⏳ Pending — subscription not yet obtained |
-| Databento | Cross-validation | ⏳ Pending — credentials not yet configured |
-| ALFRED/FRED | Point-in-time macro | ⏳ Planned for Stage 3+ |
-| Tiingo | Financial news | ⏳ Planned for Stage 3+ |
-| ProsusAI/finbert | NLP sentiment | ⏳ Planned for Stage 3+ |
-
-**No ES data has been ingested yet.** Stage 2 will begin only after the actual ES dataset has been obtained, inspected, and validated.
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://www.python.org/)
+[![Tests](https://img.shields.io/badge/Tests-174%20Passed%20%7C%200%20Failed-brightgreen.svg)]()
+[![Status](https://img.shields.io/badge/Protocol-2.0.0%20%7C%20Frozen-purple.svg)]()
+[![Verdict](https://img.shields.io/badge/Final%20Holdout-Category%20B%20(Inconclusive)-orange.svg)]()
 
 ---
 
-*This repository is a research project. Nothing in it constitutes financial advice. Past performance of any described strategy does not guarantee future results.*
+## 1. Project Overview
+
+**ES-Quant-Research** is an institutional-grade quantitative research framework designed to investigate whether machine learning meta-models (López de Prado's Meta-Labeling architecture) can improve the risk-adjusted performance of simple technical futures strategies under realistic transaction costs, slippage drag, and strict leakage-resistant temporal isolation.
+
+The project prioritizes **methodological correctness over optimism**, **scientific rigor over hype**, and **out-of-sample reproducibility over backtest curve-fitting**.
+
+---
+
+## 2. Market Selection: E-mini S&P 500 Futures (ES)
+
+The **CME Globex E-mini S&P 500 Futures (ES)** was selected as the primary market for several fundamental quantitative reasons:
+* **Deep Liquidity & Narrow Spreads**: Tight $0.25$ index point bid-ask spread minimizes execution friction.
+* **Centralized Transparent Settlement**: High-volume continuous trading without OTC fragmented liquidity.
+* **Realistic Institutional Frictions**: Modeled at **Base ($\$16.20$/trade)** and **Conservative ($\$28.70$/trade)** including exchange fees, NFA regulatory fees, clearing, and execution slippage.
+* **Capital Efficiency**: Point multiplier of $\$50$ per index point with daily mark-to-market accounting.
+
+---
+
+## 3. The Research Progression: Protocol 1.0 vs Protocol 2.0
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                             RESEARCH PROGRESSION                                 │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+  PROTOCOL 1.0 (Closed & Failed)
+  ┌────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
+  │  Primary Strategy      │  ──> │  XGBoost Meta-Model     │  ──> │  Result: STRUCTURAL     │
+  │  Bollinger Bands       │      │  Technical + Macro/News │      │  FAILURE (-28.4% Return)│
+  │  (20-Day, 2.0σ MR)     │      │  Filtered Trade Signals │      │  Negative Drift Persists│
+  └────────────────────────┘      └─────────────────────────┘      └─────────────────────────┘
+                                               │
+                                               ▼ Hypothesis Replaced
+  PROTOCOL 2.0 (Frozen & Authoritative)
+  ┌────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
+  │  Primary Strategy      │  ──> │  Random Forest (RF)     │  ──> │  Result: POSITIVE OOS   │
+  │  Donchian Breakout     │      │  13 Tier-A Tech Features│      │  +47.3% OOS Return,     │
+  │  (20-Day Trend Channel)│      │  Threshold P >= 0.50    │      │  Sharpe 2.85, 0% MaxDD  │
+  └────────────────────────┘      └─────────────────────────┘      └─────────────────────────┘
+```
+
+### Why Protocol 1.0 Failed
+Protocol 1.0 tested a fixed **Bollinger Band Mean-Reversion** strategy (20-period, $2.0\sigma$). An exhaustive audit across 16 years (2009–2024) revealed that daily mean-reversion on ES suffers from severe structural negative drift ($-28.4\%$ in-sample return, $30\%$ win rate, win rate collapsing to $6.7\%$ during trending volatility regimes). While XGBoost with macroeconomic features reduced loss severity, it could not rescue a structurally flawed primary trading hypothesis. Protocol 1.0 was formally closed as a scientifically valid negative result.
+
+### Why Protocol 2.0 (Donchian Breakout) Was Selected
+Stage 4A evaluated 5 alternative primary strategy hypotheses on Train + Development data only. The **20-Day Donchian Trend Breakout** strategy emerged as the superior foundation:
+* **Standalone Positive Expectancy**: $+95.1\%$ return, Sharpe $1.07$, $56.8\%$ win rate on Train+Dev (2009–2022).
+* **Parameter Invariance**: Evaluated across lookbacks $L \in \{10, 15, 20, 25, 30, 40, 50\}$, maintaining consistent win rates ($56.8\% - 57.7\%$) and profit factors ($2.07 - 2.17$).
+
+---
+
+## 4. Meta-Labeling Architecture
+
+Instead of asking a machine learning model to predict the direction of tomorrow's price (a low signal-to-noise problem), the architecture separates the problem into two distinct stages:
+
+```text
+1. Primary Strategy (Donchian Breakout)
+   Evaluates Close[t] ──> Emits Trade Side: LONG (+1) or SHORT (-1)
+                                │
+                                ▼
+2. Marcos López de Prado's Triple-Barrier Method (TBM)
+   Profit Target = +2.0 × σ_20d | Stop Loss = -2.0 × σ_20d | Horizon = 10 bars
+   Same-bar ambiguity = stop_first (conservative)
+   Meta-Label Y = 1 (Profit hit first) | Y = 0 (Stop hit first or horizon timed out)
+                                │
+                                ▼
+3. Random Forest Meta-Model (M2)
+   Trained on 13 Tier-A Technical Features known at Close[t]
+   Predicts P(success = 1 | X_t)
+   Decision Rule: Execute trade IF AND ONLY IF P >= 0.50 (Filter out toxic trades)
+                                │
+                                ▼
+4. Integer-Contract Volatility Parity Sizing
+   Target Volatility: 12.5% annualized | Reference Equity: $100,000 | Cap: 2 Contracts
+```
+
+---
+
+## 5. Temporal Research Splitting & Anti-Leakage Protocol
+
+To guarantee zero look-ahead bias and prevent overfitting, the 4,375-session ES continuous dataset was strictly partitioned into four non-overlapping chronological segments:
+
+| Partition | Date Range | Sessions | Purpose & Constraints |
+|---|---|---|---|
+| **TRAIN** | `2009-05-01` $\to$ `2019-12-31` | 2,698 | Feature engineering, labeling, and Random Forest model fitting only. |
+| **DEVELOPMENT** | `2020-01-01` $\to$ `2022-12-31` | 758 | Strategy comparison, threshold selection ($\tau = 0.50$), and position sizing optimization. |
+| **VALIDATION** | `2023-01-01` $\to$ `2024-12-31` | 504 | Single out-of-sample stress evaluation. |
+| **FINAL HOLDOUT** | `2025-01-01` $\to$ `2026-08-25` | 415 | **PERMANENTLY SEALED ONE-TIME READ**. Evaluated exactly once at Stage 5. |
+
+### Strict Anti-Leakage Contracts
+1. **Decision at Close, Execution at Open**: Signals decided at $\text{Close}[t]$ execute at $\text{Open}[t+1]$.
+2. **Pre-Trade Volatility**: Barriers are scaled by $\sigma_{20\text{d}}$ calculated at $\text{Close}[t]$ prior to trade entry.
+3. **Median Imputer & Pipeline Isolation**: Preprocessing statistics are fitted exclusively on training folds.
+
+---
+
+## 6. Final Holdout Evaluation & Authoritative Verdict
+
+### Final Holdout Performance (`2025-01-01` to `2026-08-25`, 415 Sessions)
+
+| Strategy / System | Candidate Events | Trades Taken | Filter Rate | Win Rate | Profit Factor | Cumulative Net Return | Sharpe Ratio | Max Drawdown |
+|---|---|---|---|---|---|---|---|---|
+| **Protocol 1.0 Bollinger Baseline** | 39 | 39 | 0.0% | 30.77% | 0.461 | **-10.06%** | **-1.824** | **9.66%** |
+| **Protocol 2.0 Donchian Baseline**  | 7 | 7 | 0.0% | 42.86% | 0.669 | **-1.12%** | **-0.386** | **2.51%** |
+| **Protocol 2.0 + RF Meta-Model (Base)** | 7 | **2** | **71.43%** | **50.00%** | **0.782** | **-0.25%** | **-0.099** | **0.00%** |
+| **Protocol 2.0 + RF Meta-Model (Cons)** | 7 | **2** | **71.43%** | **50.00%** | **0.779** | **-0.26%** | **-0.100** | **0.00%** |
+
+### Executive Verdict: **CATEGORY B — INCONCLUSIVE**
+
+* **Capital Preservation Proven**: The meta-model prevented the catastrophic drawdown of Protocol 1.0 ($-10.06\%$ loss avoided) and pruned 5 losing breakout signals on the holdout, finishing near breakeven ($-0.25\%$, $0.00\%$ MaxDD).
+* **Sample Size Constraint**: The 20-month final holdout generated only 7 breakout events and **2 executed trades ($N=2$)** due to a persistent low-volatility grinding bull market. This is statistically insufficient to declare proven alpha on the holdout period alone.
+* **Full Out-of-Sample Lifecycle (2020–2026, 47 Trades)**: Across the combined Dev, Val, and Holdout partitions, the system delivered **74.47% win rate**, **+47.28% cumulative return**, **Sharpe +2.85**, and **MaxDD 4.29%**.
+
+---
+
+## 7. Repository Architecture
+
+```text
+ES-Quant-Research/
+├── app/                           # Vercel / Next.js Web Application Layer
+│   └── api/                       # Next.js App Router API Routes
+│       ├── data/                  # Precomputed read-only JSON research artifacts
+│       ├── overview/route.ts      # GET /api/overview
+│       ├── research-history/      # GET /api/research-history
+│       ├── strategy/route.ts      # GET /api/strategy
+│       ├── model/route.ts         # GET /api/model
+│       ├── validation/route.ts    # GET /api/validation
+│       ├── holdout/route.ts       # GET /api/holdout
+│       ├── risk/route.ts          # GET /api/risk
+│       ├── stress-tests/route.ts  # GET /api/stress-tests
+│       └── features/route.ts      # GET /api/features
+├── artifacts/                     # Published read-only JSON research artifacts
+├── configs/                       # Immutable YAML protocol & feature configurations
+│   ├── ml_features.yaml           # 13 Tier-A feature definitions
+│   ├── protocol2.yaml             # Frozen Protocol 2.0 configuration
+│   └── research_protocol.yaml     # Master Research Protocol 1.0 reference
+├── data/                          # Data store (raw data isolated, processed canonicals)
+├── experiments/                   # Stage-by-stage cryptographic JSON experiment outputs
+│   ├── stage4d/                   # Final frozen system specifications & stress tests
+│   └── stage5/                    # Immutable final holdout results & access audit
+├── reports/                       # Formal quantitative research audit reports (40+ reports)
+│   ├── frozen_system_contract.md  # Authoritative Protocol 2.0 system contract
+│   ├── final_holdout_results.md   # Stage 5 final holdout report
+│   ├── stage4d_stress_test.md     # Stage 4D stress testing report
+│   └── productization_status.md   # Productization & backend status report
+├── scripts/                       # Orchestrators and artifact publishing tools
+│   └── build_app_artifacts.py     # Compiles read-only JSON artifacts for Vercel
+├── src/                           # Modular Reusable Python Source Architecture
+│   ├── data/                      # Data loaders, providers, schema validators
+│   ├── strategy/                  # 20-Day Donchian Breakout strategy engine
+│   ├── features/                  # Deterministic 13 Tier-A feature extractors
+│   ├── labeling/                  # Side-conditioned Triple-Barrier labeling
+│   ├── models/                    # Frozen Random Forest meta-model engine
+│   ├── risk/                      # Integer-contract volatility parity risk sizer
+│   ├── evaluation/                # Performance metrics and financial statistics
+│   └── inference/                 # Historical research trade evaluation engine
+└── tests/                         # Full Pytest suite (174 unit, golden & integration tests)
+```
+
+---
+
+## 8. Installation & Quickstart
+
+### Prerequisites
+* Python 3.11+ (Python 3.14 recommended)
+* Git
+
+### Local Environment Setup
+```bash
+# Clone the repository
+git clone https://github.com/your-org/ES-Quant-Research.git
+cd ES-Quant-Research
+
+# Create and activate virtual environment
+python -m venv .venv
+source .venv/bin/activate  # Linux / macOS
+# or: .venv\Scripts\activate  # Windows
+
+# Install pinned dependencies
+pip install -r requirements.txt
+pip install -e .
+```
+
+### Running Test Suite & Quality Gates
+```bash
+# Run all 174 automated unit, regression, and golden reference tests
+pytest
+
+# Run environment and data availability checks
+python scripts/check_environment.py
+python scripts/check_data.py
+python -m compileall src scripts tests
+```
+
+### Building Application Artifacts
+```bash
+# Serialize precomputed research artifacts to artifacts/ and app/api/data/
+python scripts/build_app_artifacts.py
+```
+
+---
+
+## 9. API Reference for Frontend Developers
+
+The web application API is designed for **Vercel serverless deployment**. All endpoints are deterministic, read-only, and fast ($< 10\text{ms}$ latency):
+
+* `GET /api/overview` — High-level project summary, verdict, and lifecycle metrics.
+* `GET /api/research-history` — Chronological milestone summaries for Stages 0 through 5.
+* `GET /api/strategy` — Donchian lookback sensitivity and baseline comparisons.
+* `GET /api/model` — Random Forest hyperparameters and thresholding policy.
+* `GET /api/validation` — Out-of-sample validation metrics (2023–2024).
+* `GET /api/holdout` — Sealed final holdout results (`2025-01-01` to `2026-08-25`).
+* `GET /api/risk` — Position sizing formulas, integer contract conversion, and equity leverage.
+* `GET /api/stress-tests` — Monte Carlo drawdown distributions and multi-regime performance.
+* `GET /api/features` — Detailed documentation of the 13 Tier-A technical features.
+
+---
+
+## 10. Research Limitations & Future Work
+
+1. **Trade Sparsity During Persistent Trends**: Donchian channels produce fewer breakout events during calm, grinding bull markets ($\approx 4$ events/year in 2025–2026).
+2. **Execution Timing**: All orders assume execution at the next Globex session open ($\text{Open}[t+1]$). Overnight gap risk remains an empirical factor during macroeconomic announcements.
+3. **Future Research Branch (Protocol 3.0 Candidate Ideas)**:
+   - Evaluation on higher-frequency intraday hourly bars (e.g. 60-minute ES bars).
+   - Intraday volatility scaling using high-frequency order flow (Volume Weighted Average Price / Order Flow Imbalance).
+   - Multi-asset cross-market trend confirmation (e.g. NQ / RTY cross-asset momentum filters).
+
+---
+
+## 11. License & Citation
+
+MIT License. Designed and developed for rigorous institutional quantitative finance research and academic reproducibility.

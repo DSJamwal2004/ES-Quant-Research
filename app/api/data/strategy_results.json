@@ -1,0 +1,78 @@
+{
+  "lookback_15d": {
+    "trades": 187,
+    "performance": {
+      "total_trades": 187,
+      "trades_taken": 187,
+      "filter_rate": 0.0,
+      "win_rate": 0.5722,
+      "profit_factor": 2.1269,
+      "cumulative_return": 1.0226,
+      "annualized_return": 0.0527,
+      "annualized_volatility": 0.0469,
+      "sharpe_ratio": 1.123,
+      "sortino_ratio": 3.0996,
+      "max_drawdown": 0.0955,
+      "calmar_ratio": 0.5517,
+      "avg_trade_return_bps": 38.53,
+      "total_cost_drag_bps": 167.15
+    }
+  },
+  "lookback_20d": {
+    "trades": 183,
+    "performance": {
+      "total_trades": 183,
+      "trades_taken": 183,
+      "filter_rate": 0.0,
+      "win_rate": 0.5683,
+      "profit_factor": 2.0734,
+      "cumulative_return": 0.9512,
+      "annualized_return": 0.0499,
+      "annualized_volatility": 0.0466,
+      "sharpe_ratio": 1.0708,
+      "sortino_ratio": 2.9516,
+      "max_drawdown": 0.0955,
+      "calmar_ratio": 0.5228,
+      "avg_trade_return_bps": 37.4,
+      "total_cost_drag_bps": 164.39
+    }
+  },
+  "lookback_25d": {
+    "trades": 178,
+    "performance": {
+      "total_trades": 178,
+      "trades_taken": 178,
+      "filter_rate": 0.0,
+      "win_rate": 0.573,
+      "profit_factor": 2.1127,
+      "cumulative_return": 0.9522,
+      "annualized_return": 0.05,
+      "annualized_volatility": 0.0463,
+      "sharpe_ratio": 1.0806,
+      "sortino_ratio": 2.9815,
+      "max_drawdown": 0.0893,
+      "calmar_ratio": 0.5598,
+      "avg_trade_return_bps": 38.46,
+      "total_cost_drag_bps": 158.55
+    }
+  },
+  "lookback_30d": {
+    "trades": 175,
+    "performance": {
+      "total_trades": 175,
+      "trades_taken": 175,
+      "filter_rate": 0.0,
+      "win_rate": 0.5714,
+      "profit_factor": 2.1101,
+      "cumulative_return": 0.9357,
+      "annualized_return": 0.0493,
+      "annualized_volatility": 0.0462,
+      "sharpe_ratio": 1.0689,
+      "sortino_ratio": 2.9548,
+      "max_drawdown": 0.1022,
+      "calmar_ratio": 0.4828,
+      "avg_trade_return_bps": 38.63,
+      "total_cost_drag_bps": 156.18
+    }
+  }
+}

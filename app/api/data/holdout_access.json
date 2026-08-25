@@ -1,0 +1,9 @@
+{
+  "holdout_start": "2025-01-01",
+  "holdout_end": "2026-08-25",
+  "access_timestamp_utc": "2026-08-25T16:59:35.862963+00:00",
+  "dataset_canonical_sha256": "a3734c16fdbd50e1ba46cc2deef2abe907fe1796c6655fedc95c77936eecd2a4",
+  "frozen_spec_sha256": "6625e4cffb138b7731fca035eeeeca13034aa6fa347ddb4f9b76858246b178cf",
+  "protocol_version": "2.0.0",
+  "results_sha256": "540ce75a84eef7ae938da89e171dea245f37b707ec526c2370a6dd03dba1ed29"
+}

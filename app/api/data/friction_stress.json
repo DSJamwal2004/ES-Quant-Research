@@ -1,0 +1,78 @@
+{
+  "Base_HalfTick_16_20": {
+    "friction_cost_usd": 9.95,
+    "performance": {
+      "total_trades": 15,
+      "trades_taken": 15,
+      "filter_rate": 0.0,
+      "win_rate": 0.6667,
+      "profit_factor": 1.3267,
+      "cumulative_return": 0.0268,
+      "annualized_return": 0.0133,
+      "annualized_volatility": 0.0416,
+      "sharpe_ratio": 0.3203,
+      "sortino_ratio": 0.5211,
+      "max_drawdown": 0.07,
+      "calmar_ratio": 0.1901,
+      "avg_trade_return_bps": 18.73,
+      "total_cost_drag_bps": 5.34
+    }
+  },
+  "Conservative_OneTick_28_70": {
+    "friction_cost_usd": 16.2,
+    "performance": {
+      "total_trades": 15,
+      "trades_taken": 15,
+      "filter_rate": 0.0,
+      "win_rate": 0.6667,
+      "profit_factor": 1.3223,
+      "cumulative_return": 0.0265,
+      "annualized_return": 0.0131,
+      "annualized_volatility": 0.0416,
+      "sharpe_ratio": 0.3161,
+      "sortino_ratio": 0.5138,
+      "max_drawdown": 0.0702,
+      "calmar_ratio": 0.1873,
+      "avg_trade_return_bps": 18.51,
+      "total_cost_drag_bps": 8.7
+    }
+  },
+  "Stress_TwoTicks_41_20": {
+    "friction_cost_usd": 22.45,
+    "performance": {
+      "total_trades": 15,
+      "trades_taken": 15,
+      "filter_rate": 0.0,
+      "win_rate": 0.6667,
+      "profit_factor": 1.3179,
+      "cumulative_return": 0.0261,
+      "annualized_return": 0.013,
+      "annualized_volatility": 0.0416,
+      "sharpe_ratio": 0.312,
+      "sortino_ratio": 0.5066,
+      "max_drawdown": 0.0703,
+      "calmar_ratio": 0.1845,
+      "avg_trade_return_bps": 18.28,
+      "total_cost_drag_bps": 12.05
+    }
+  },
+  "Stress_ThreeTicks_53_70": {
+    "friction_cost_usd": 28.7,
+    "performance": {
+      "total_trades": 15,
+      "trades_taken": 15,
+      "filter_rate": 0.0,
+      "win_rate": 0.6667,
+      "profit_factor": 1.3136,
+      "cumulative_return": 0.0258,
+      "annualized_return": 0.0128,
+      "annualized_volatility": 0.0416,
+      "sharpe_ratio": 0.3079,
+      "sortino_ratio": 0.4993,
+      "max_drawdown": 0.0705,
+      "calmar_ratio": 0.1817,
+      "avg_trade_return_bps": 18.06,
+      "total_cost_drag_bps": 15.41
+    }
+  }
+}
