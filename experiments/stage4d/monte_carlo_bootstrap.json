@@ -1,0 +1,11 @@
+{
+  "validation_trades_count": 15,
+  "monte_carlo_1000_reshuffles": {
+    "drawdown_median": 0.0438,
+    "drawdown_95th_percentile": 0.0655,
+    "drawdown_worst_case": 0.083,
+    "max_consecutive_losses_median": 2,
+    "max_consecutive_losses_95th": 3,
+    "max_consecutive_losses_worst": 5
+  }
+}

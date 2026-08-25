@@ -1,0 +1,16 @@
+{
+  "reference_portfolio_capital": 100000.0,
+  "target_annualized_volatility": 0.125,
+  "contract_point_multiplier": 50.0,
+  "dimensional_formula": "N_cont = (Capital * Target_Vol) / (Entry_Price * Multiplier * Realized_Ann_Vol)",
+  "integer_conversion_policy": "N_int = clip(round(N_cont), 1, N_max)",
+  "validation_continuous_contracts": {
+    "mean": 0.2932,
+    "min": 0.0322,
+    "max": 0.4732
+  },
+  "validation_integer_contracts_cap2": {
+    "1": 15
+  },
+  "operational_conclusion": "On standard $100k account equity, institutional volatility targeting maps deterministically to 1 ES contract per trade."
+}
