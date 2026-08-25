@@ -1,0 +1,14 @@
+{
+  "n_wins": 11,
+  "n_losses": 410,
+  "avg_win_gross_return": 0.005937500535650206,
+  "avg_win_gross_return_bps": 59.37500535650206,
+  "avg_loss_gross_return": -0.004120600047113798,
+  "avg_loss_gross_return_bps": -41.20600047113798,
+  "payoff_ratio": 1.4409310459065356,
+  "avg_entry_price": 3218.728028503563,
+  "base_friction_drag_bps": 0.618256647463682,
+  "conservative_friction_drag_bps": 1.0066088129559447,
+  "breakeven_probability_base_friction": 0.4158265944394463,
+  "breakeven_probability_conservative_friction": 0.4196876829451406
+}

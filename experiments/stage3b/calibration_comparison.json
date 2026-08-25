@@ -1,0 +1,35 @@
+{
+  "raw_xgboost": {
+    "log_loss": 0.1131,
+    "brier_score": 0.0236,
+    "pr_auc": 0.0426,
+    "roc_auc": 0.6116,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "trade_count": 124,
+    "positive_class_count": 3
+  },
+  "platt_scaling": {
+    "log_loss": 0.1148,
+    "brier_score": 0.0237,
+    "pr_auc": 0.5121,
+    "roc_auc": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "trade_count": 124,
+    "positive_class_count": 3
+  },
+  "isotonic_regression": {
+    "log_loss": 0.1141,
+    "brier_score": 0.0236,
+    "pr_auc": 0.5121,
+    "roc_auc": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "trade_count": 124,
+    "positive_class_count": 3
+  }
+}
