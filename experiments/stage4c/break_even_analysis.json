@@ -1,0 +1,9 @@
+{
+  "average_winning_return": 0.00961,
+  "average_losing_return": 0.007826,
+  "average_entry_price": 2047.66,
+  "base_friction_pct": 9.7e-05,
+  "conservative_friction_pct": 0.000158,
+  "p_break_even_base": 0.4544,
+  "p_break_even_conservative": 0.4579
+}

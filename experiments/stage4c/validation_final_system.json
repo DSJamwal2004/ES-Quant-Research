@@ -1,0 +1,63 @@
+{
+  "system_specification": {
+    "primary_strategy": "20-Day Donchian Breakout",
+    "meta_model": "M2: Random Forest Classifier (100 trees, max_depth=3, min_samples_leaf=5)",
+    "feature_set": "13 Tier A Technical Features (configs/ml_features.yaml)",
+    "calibration_policy": "Raw Probabilities (retained for ranking integrity)",
+    "decision_threshold": 0.5,
+    "position_sizing": "12.5% Annualized Volatility Target (0.5 to 2.0 Contracts Cap)",
+    "friction_policy": "Base ($16.20) + Conservative ($28.70)"
+  },
+  "validation_metrics": {
+    "candidate_trades": 26,
+    "selected_trades": 15,
+    "long_trades": 9,
+    "short_trades": 6,
+    "base_friction": {
+      "total_trades": 15,
+      "trades_taken": 15,
+      "filter_rate": 0.0,
+      "win_rate": 0.6667,
+      "profit_factor": 1.7113,
+      "cumulative_return": 0.0496,
+      "annualized_return": 0.0245,
+      "annualized_volatility": 0.0377,
+      "sharpe_ratio": 0.6493,
+      "sortino_ratio": 1.2551,
+      "max_drawdown": 0.0535,
+      "calmar_ratio": 0.458,
+      "avg_trade_return_bps": 33.21,
+      "total_cost_drag_bps": 5.34
+    },
+    "conservative_friction": {
+      "total_trades": 15,
+      "trades_taken": 15,
+      "filter_rate": 0.0,
+      "win_rate": 0.6667,
+      "profit_factor": 1.7053,
+      "cumulative_return": 0.0492,
+      "annualized_return": 0.0243,
+      "annualized_volatility": 0.0377,
+      "sharpe_ratio": 0.6446,
+      "sortino_ratio": 1.2443,
+      "max_drawdown": 0.0536,
+      "calmar_ratio": 0.4536,
+      "avg_trade_return_bps": 32.99,
+      "total_cost_drag_bps": 8.7
+    }
+  },
+  "bootstrap_uncertainty_95pct_ci": {
+    "win_rate": [
+      0.4,
+      0.8667
+    ],
+    "cumulative_return": [
+      -0.0515,
+      0.1525
+    ],
+    "sharpe_ratio": [
+      -0.736,
+      2.7124
+    ]
+  }
+}

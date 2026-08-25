@@ -1,0 +1,166 @@
+{
+  "DEVELOPMENT": {
+    "Fixed_1_Contract": {
+      "trades": 30,
+      "target_vol": null,
+      "performance": {
+        "total_trades": 30,
+        "trades_taken": 30,
+        "filter_rate": 0.0,
+        "win_rate": 0.8667,
+        "profit_factor": 9.7581,
+        "cumulative_return": 0.7074,
+        "annualized_return": 0.1946,
+        "annualized_volatility": 0.0607,
+        "sharpe_ratio": 3.2052,
+        "sortino_ratio": 8.7971,
+        "max_drawdown": 0.0429,
+        "calmar_ratio": 4.5334,
+        "avg_trade_return_bps": 181.69,
+        "total_cost_drag_bps": 15.13
+      }
+    },
+    "Vol_Target_100bps": {
+      "trades": 30,
+      "target_vol": 0.1,
+      "performance": {
+        "total_trades": 30,
+        "trades_taken": 30,
+        "filter_rate": 0.0,
+        "win_rate": 0.8667,
+        "profit_factor": 7.1459,
+        "cumulative_return": 0.4072,
+        "annualized_return": 0.1203,
+        "annualized_volatility": 0.0335,
+        "sharpe_ratio": 3.5868,
+        "sortino_ratio": 7.7131,
+        "max_drawdown": 0.0307,
+        "calmar_ratio": 3.9226,
+        "avg_trade_return_bps": 115.06,
+        "total_cost_drag_bps": 15.13
+      }
+    },
+    "Vol_Target_125bps": {
+      "trades": 30,
+      "target_vol": 0.125,
+      "performance": {
+        "total_trades": 30,
+        "trades_taken": 30,
+        "filter_rate": 0.0,
+        "win_rate": 0.8667,
+        "profit_factor": 6.9186,
+        "cumulative_return": 0.4485,
+        "annualized_return": 0.1311,
+        "annualized_volatility": 0.0361,
+        "sharpe_ratio": 3.6301,
+        "sortino_ratio": 7.5367,
+        "max_drawdown": 0.0315,
+        "calmar_ratio": 4.1624,
+        "avg_trade_return_bps": 124.91,
+        "total_cost_drag_bps": 15.13
+      }
+    },
+    "Vol_Target_150bps": {
+      "trades": 30,
+      "target_vol": 0.15,
+      "performance": {
+        "total_trades": 30,
+        "trades_taken": 30,
+        "filter_rate": 0.0,
+        "win_rate": 0.8667,
+        "profit_factor": 6.7913,
+        "cumulative_return": 0.4915,
+        "annualized_return": 0.1422,
+        "annualized_volatility": 0.0394,
+        "sharpe_ratio": 3.6092,
+        "sortino_ratio": 7.3781,
+        "max_drawdown": 0.0322,
+        "calmar_ratio": 4.4124,
+        "avg_trade_return_bps": 134.92,
+        "total_cost_drag_bps": 15.13
+      }
+    }
+  },
+  "VALIDATION": {
+    "Fixed_1_Contract": {
+      "trades": 15,
+      "target_vol": null,
+      "performance": {
+        "total_trades": 15,
+        "trades_taken": 15,
+        "filter_rate": 0.0,
+        "win_rate": 0.6667,
+        "profit_factor": 1.3267,
+        "cumulative_return": 0.0268,
+        "annualized_return": 0.0133,
+        "annualized_volatility": 0.0416,
+        "sharpe_ratio": 0.3203,
+        "sortino_ratio": 0.5211,
+        "max_drawdown": 0.07,
+        "calmar_ratio": 0.1901,
+        "avg_trade_return_bps": 18.73,
+        "total_cost_drag_bps": 5.34
+      }
+    },
+    "Vol_Target_100bps": {
+      "trades": 15,
+      "target_vol": 0.1,
+      "performance": {
+        "total_trades": 15,
+        "trades_taken": 15,
+        "filter_rate": 0.0,
+        "win_rate": 0.6667,
+        "profit_factor": 1.6143,
+        "cumulative_return": 0.0369,
+        "annualized_return": 0.0183,
+        "annualized_volatility": 0.0314,
+        "sharpe_ratio": 0.5828,
+        "sortino_ratio": 1.0908,
+        "max_drawdown": 0.0473,
+        "calmar_ratio": 0.3864,
+        "avg_trade_return_bps": 24.81,
+        "total_cost_drag_bps": 5.34
+      }
+    },
+    "Vol_Target_125bps": {
+      "trades": 15,
+      "target_vol": 0.125,
+      "performance": {
+        "total_trades": 15,
+        "trades_taken": 15,
+        "filter_rate": 0.0,
+        "win_rate": 0.6667,
+        "profit_factor": 1.7113,
+        "cumulative_return": 0.0496,
+        "annualized_return": 0.0245,
+        "annualized_volatility": 0.0377,
+        "sharpe_ratio": 0.6493,
+        "sortino_ratio": 1.2551,
+        "max_drawdown": 0.0535,
+        "calmar_ratio": 0.458,
+        "avg_trade_return_bps": 33.21,
+        "total_cost_drag_bps": 5.34
+      }
+    },
+    "Vol_Target_150bps": {
+      "trades": 15,
+      "target_vol": 0.15,
+      "performance": {
+        "total_trades": 15,
+        "trades_taken": 15,
+        "filter_rate": 0.0,
+        "win_rate": 0.6667,
+        "profit_factor": 1.7853,
+        "cumulative_return": 0.0623,
+        "annualized_return": 0.0307,
+        "annualized_volatility": 0.0442,
+        "sharpe_ratio": 0.6938,
+        "sortino_ratio": 1.3641,
+        "max_drawdown": 0.0596,
+        "calmar_ratio": 0.5147,
+        "avg_trade_return_bps": 41.61,
+        "total_cost_drag_bps": 5.34
+      }
+    }
+  }
+}
