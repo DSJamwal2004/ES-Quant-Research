@@ -1,0 +1,18 @@
+{
+  "investigation_target": "E6 Validation Sharpe of -16.017",
+  "trade_count": 5,
+  "returns": [
+    -0.003934,
+    -0.004538,
+    -0.00408,
+    -0.004518,
+    -0.005038
+  ],
+  "mean_return": -0.004422,
+  "sample_std_bps": 4.35,
+  "annualized_vol_bps": 6.88,
+  "annualized_return_pct": -1.1018,
+  "computed_sharpe": -16.0175,
+  "diagnosis": "Mathematically exact given the formula (annualized_return / annualized_vol), but represents a small-sample statistical artifact due to tiny sample standard deviation (4.35 bps) among 5 identical stop-outs.",
+  "remediation_guardrail": "Flag Sharpe/Sortino as statistically degenerate when N_trades < 10."
+}

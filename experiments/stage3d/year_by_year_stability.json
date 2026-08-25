@@ -1,0 +1,162 @@
+{
+  "2009": {
+    "year": 2009,
+    "candidate_trades": 24,
+    "e4_taken_trades": 5,
+    "baseline_cum_return": -0.15055356144588805,
+    "baseline_max_drawdown": 0.14441365577842386,
+    "e4_cum_return": -0.03482635879833884,
+    "e4_max_drawdown": 0.028234810479940538,
+    "e4_win_rate": 0.0
+  },
+  "2010": {
+    "year": 2010,
+    "candidate_trades": 35,
+    "e4_taken_trades": 2,
+    "baseline_cum_return": -0.13915551595382125,
+    "baseline_max_drawdown": 0.1353213216031158,
+    "e4_cum_return": -0.009050431717737117,
+    "e4_max_drawdown": 0.003673771395610622,
+    "e4_win_rate": 0.0
+  },
+  "2011": {
+    "year": 2011,
+    "candidate_trades": 28,
+    "e4_taken_trades": 2,
+    "baseline_cum_return": -0.09058248275875824,
+    "baseline_max_drawdown": 0.08656407909759911,
+    "e4_cum_return": 0.001275323258404626,
+    "e4_max_drawdown": 0.0,
+    "e4_win_rate": 0.5
+  },
+  "2012": {
+    "year": 2012,
+    "candidate_trades": 31,
+    "e4_taken_trades": 1,
+    "baseline_cum_return": -0.10116963585320549,
+    "baseline_max_drawdown": 0.09817574406475778,
+    "e4_cum_return": -0.003786175738651698,
+    "e4_max_drawdown": 0.0,
+    "e4_win_rate": 0.0
+  },
+  "2013": {
+    "year": 2013,
+    "candidate_trades": 26,
+    "e4_taken_trades": 1,
+    "baseline_cum_return": -0.08555270017678063,
+    "baseline_max_drawdown": 0.08253461320126612,
+    "e4_cum_return": -0.004089228090886854,
+    "e4_max_drawdown": 0.0,
+    "e4_win_rate": 0.0
+  },
+  "2014": {
+    "year": 2014,
+    "candidate_trades": 17,
+    "e4_taken_trades": 0,
+    "baseline_cum_return": -0.06357846739846751,
+    "baseline_max_drawdown": 0.06046106605754897,
+    "e4_cum_return": 0.0,
+    "e4_max_drawdown": 0.0,
+    "e4_win_rate": 0.0
+  },
+  "2015": {
+    "year": 2015,
+    "candidate_trades": 27,
+    "e4_taken_trades": 2,
+    "baseline_cum_return": -0.0858983072448467,
+    "baseline_max_drawdown": 0.08253836476137187,
+    "e4_cum_return": 0.002753134495118159,
+    "e4_max_drawdown": 0.0028018262090550045,
+    "e4_win_rate": 0.5
+  },
+  "2016": {
+    "year": 2016,
+    "candidate_trades": 28,
+    "e4_taken_trades": 2,
+    "baseline_cum_return": -0.1097321170779636,
+    "baseline_max_drawdown": 0.10583822757368466,
+    "e4_cum_return": -0.007739367877199643,
+    "e4_max_drawdown": 0.003931130612787261,
+    "e4_win_rate": 0.0
+  },
+  "2017": {
+    "year": 2017,
+    "candidate_trades": 25,
+    "e4_taken_trades": 2,
+    "baseline_cum_return": -0.07971006989617802,
+    "baseline_max_drawdown": 0.07614810245633813,
+    "e4_cum_return": 0.002163137546159044,
+    "e4_max_drawdown": 0.0035402512680755087,
+    "e4_win_rate": 0.5
+  },
+  "2018": {
+    "year": 2018,
+    "candidate_trades": 27,
+    "e4_taken_trades": 2,
+    "baseline_cum_return": -0.08189268194133315,
+    "baseline_max_drawdown": 0.08729760269858225,
+    "e4_cum_return": 0.002084370091369081,
+    "e4_max_drawdown": 0.003814925672740756,
+    "e4_win_rate": 0.5
+  },
+  "2019": {
+    "year": 2019,
+    "candidate_trades": 29,
+    "e4_taken_trades": 9,
+    "baseline_cum_return": -0.0880781455753169,
+    "baseline_max_drawdown": 0.08460761516491468,
+    "e4_cum_return": -0.015099275042897542,
+    "e4_max_drawdown": 0.01373021761933137,
+    "e4_win_rate": 0.2222222222222222
+  },
+  "2020": {
+    "year": 2020,
+    "candidate_trades": 40,
+    "e4_taken_trades": 8,
+    "baseline_cum_return": -0.20512831289788003,
+    "baseline_max_drawdown": 0.20264480843799973,
+    "e4_cum_return": -0.028796916158380648,
+    "e4_max_drawdown": 0.017544586090872113,
+    "e4_win_rate": 0.125
+  },
+  "2021": {
+    "year": 2021,
+    "candidate_trades": 37,
+    "e4_taken_trades": 3,
+    "baseline_cum_return": -0.13524472755428774,
+    "baseline_max_drawdown": 0.131410592680687,
+    "e4_cum_return": -0.010693236805638828,
+    "e4_max_drawdown": 0.0070096129256397265,
+    "e4_win_rate": 0.0
+  },
+  "2022": {
+    "year": 2022,
+    "candidate_trades": 47,
+    "e4_taken_trades": 9,
+    "baseline_cum_return": -0.14015731026269418,
+    "baseline_max_drawdown": 0.13733788571963626,
+    "e4_cum_return": -0.03671637516012438,
+    "e4_max_drawdown": 0.03189636189304272,
+    "e4_win_rate": 0.0
+  },
+  "2023": {
+    "year": 2023,
+    "candidate_trades": 33,
+    "e4_taken_trades": 6,
+    "baseline_cum_return": -0.11079036336123904,
+    "baseline_max_drawdown": 0.11335363152722126,
+    "e4_cum_return": -0.023056737614210343,
+    "e4_max_drawdown": 0.019198237843356246,
+    "e4_win_rate": 0.0
+  },
+  "2024": {
+    "year": 2024,
+    "candidate_trades": 27,
+    "e4_taken_trades": 6,
+    "baseline_cum_return": -0.08115794909218255,
+    "baseline_max_drawdown": 0.1196123447199655,
+    "e4_cum_return": -0.025239544750002785,
+    "e4_max_drawdown": 0.03903945528098115,
+    "e4_win_rate": 0.16666666666666666
+  }
+}
