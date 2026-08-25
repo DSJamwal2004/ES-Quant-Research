@@ -1,0 +1,132 @@
+{
+  "vix_regime": {
+    "LOW_VOL": {
+      "trades": 79,
+      "longs": 69,
+      "shorts": 10,
+      "performance": {
+        "total_trades": 79,
+        "trades_taken": 79,
+        "filter_rate": 0.0,
+        "win_rate": 0.4684,
+        "profit_factor": 0.9143,
+        "cumulative_return": -0.0332,
+        "annualized_return": -0.0021,
+        "annualized_volatility": 0.0206,
+        "sharpe_ratio": -0.1041,
+        "sortino_ratio": -0.188,
+        "max_drawdown": 0.111,
+        "calmar_ratio": -0.0193,
+        "avg_trade_return_bps": -3.85,
+        "total_cost_drag_bps": 62.4
+      }
+    },
+    "NORMAL_VOL": {
+      "trades": 56,
+      "longs": 40,
+      "shorts": 16,
+      "performance": {
+        "total_trades": 56,
+        "trades_taken": 56,
+        "filter_rate": 0.0,
+        "win_rate": 0.5893,
+        "profit_factor": 1.7247,
+        "cumulative_return": 0.1466,
+        "annualized_return": 0.0087,
+        "annualized_volatility": 0.0183,
+        "sharpe_ratio": 0.4769,
+        "sortino_ratio": 1.0391,
+        "max_drawdown": 0.0402,
+        "calmar_ratio": 0.2176,
+        "avg_trade_return_bps": 24.93,
+        "total_cost_drag_bps": 51.95
+      }
+    },
+    "HIGH_VOL": {
+      "trades": 69,
+      "longs": 35,
+      "shorts": 34,
+      "performance": {
+        "total_trades": 69,
+        "trades_taken": 69,
+        "filter_rate": 0.0,
+        "win_rate": 0.6087,
+        "profit_factor": 3.1355,
+        "cumulative_return": 0.6358,
+        "annualized_return": 0.0318,
+        "annualized_volatility": 0.0355,
+        "sharpe_ratio": 0.896,
+        "sortino_ratio": 2.7225,
+        "max_drawdown": 0.0837,
+        "calmar_ratio": 0.3799,
+        "avg_trade_return_bps": 72.98,
+        "total_cost_drag_bps": 48.5
+      }
+    }
+  },
+  "curve_regime": {
+    "INVERTED": {
+      "trades": 43,
+      "longs": 24,
+      "shorts": 19,
+      "performance": {
+        "total_trades": 43,
+        "trades_taken": 43,
+        "filter_rate": 0.0,
+        "win_rate": 0.4651,
+        "profit_factor": 0.8972,
+        "cumulative_return": -0.0246,
+        "annualized_return": -0.0016,
+        "annualized_volatility": 0.0179,
+        "sharpe_ratio": -0.0884,
+        "sortino_ratio": -0.1556,
+        "max_drawdown": 0.1297,
+        "calmar_ratio": -0.0122,
+        "avg_trade_return_bps": -5.22,
+        "total_cost_drag_bps": 15.72
+      }
+    },
+    "NORMAL_SLOPE": {
+      "trades": 78,
+      "longs": 54,
+      "shorts": 24,
+      "performance": {
+        "total_trades": 78,
+        "trades_taken": 78,
+        "filter_rate": 0.0,
+        "win_rate": 0.6282,
+        "profit_factor": 3.2214,
+        "cumulative_return": 0.6913,
+        "annualized_return": 0.034,
+        "annualized_volatility": 0.0355,
+        "sharpe_ratio": 0.9585,
+        "sortino_ratio": 2.9182,
+        "max_drawdown": 0.0551,
+        "calmar_ratio": 0.6171,
+        "avg_trade_return_bps": 68.84,
+        "total_cost_drag_bps": 41.58
+      }
+    },
+    "STEEP": {
+      "trades": 88,
+      "longs": 71,
+      "shorts": 17,
+      "performance": {
+        "total_trades": 88,
+        "trades_taken": 88,
+        "filter_rate": 0.0,
+        "win_rate": 0.5455,
+        "profit_factor": 1.5039,
+        "cumulative_return": 0.1723,
+        "annualized_return": 0.0102,
+        "annualized_volatility": 0.0223,
+        "sharpe_ratio": 0.4568,
+        "sortino_ratio": 1.0187,
+        "max_drawdown": 0.0807,
+        "calmar_ratio": 0.126,
+        "avg_trade_return_bps": 18.52,
+        "total_cost_drag_bps": 115.97
+      }
+    }
+  }
+}
