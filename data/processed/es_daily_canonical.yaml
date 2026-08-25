@@ -1,0 +1,68 @@
+dataset_name: es_daily_canonical
+version: 1.0.0
+status: frozen_canonical
+created_at_utc: '2026-08-25T15:17:31.418990+00:00'
+instrument:
+  symbol: ES
+  name: E-mini S&P 500 Futures
+  exchange: CME
+  contract_multiplier: 50
+  tick_size: 0.25
+  tick_value_usd: 12.5
+source:
+  primary_provider: QuantConnect
+  feed: AlgoSeek CME US Futures Feed
+  data_mapping_mode: OPEN_INTEREST
+  data_normalization_mode: BACKWARDS_RATIO
+  contract_depth_offset: 0
+temporal:
+  frequency: daily (1D)
+  timezone: America/New_York
+  start_timestamp: '2024-01-02 00:00:00-05:00'
+  end_timestamp: '2024-03-01 00:00:00-05:00'
+  total_sessions: 42
+  calendar_days: 60
+  missing_trading_sessions: 0
+fields:
+- name: timestamp
+  type: datetime64[ns, America/New_York]
+  description: Session date (midnight ET)
+- name: open
+  type: float64
+  unit: Index points ($0.25 tick)
+  description: 18:00 ET session open price
+- name: high
+  type: float64
+  unit: Index points ($0.25 tick)
+  description: 23-hour Globex session high
+- name: low
+  type: float64
+  unit: Index points ($0.25 tick)
+  description: 23-hour Globex session low
+- name: close
+  type: float64
+  unit: Index points ($0.25 tick)
+  description: 16:59:59 ET last traded price
+- name: volume
+  type: int64
+  unit: Contracts
+  description: 23-hour electronic matched trade volume
+artifact:
+  file_name: es_daily_canonical.parquet
+  format: parquet
+  compression: snappy
+  file_size_bytes: 5629
+  checksum_sha256: 6147245cbc8c949e2687e57ede3830fca465d4576f257fc04066139aa911fc50
+transformation_history:
+- 1. Raw CSV export from QuantConnect Cloud Research environment.
+- 2. Parsed ISO timestamps and localized to America/New_York.
+- 3. Enforced float64 precision on OHLC prices and int64 on volume.
+- 4. Verified 100% OHLC consistency and non-negative prices.
+- 5. Exported to snappy-compressed Parquet.
+known_limitations:
+- Daily Close represents last traded price at 16:59:59 ET, not CME 16:15 ET official
+  settlement price.
+- Daily Volume represents electronic matching engine volume, excluding post-close
+  block trades / EFRPs.
+- Historical range of current prototype covers 2024-01-02 to 2024-03-01; full 17-year
+  history to be ingested via same pipeline.

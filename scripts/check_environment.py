@@ -249,6 +249,7 @@ def check_src_imports(project_root: Path, failures: list[str]) -> None:
         ("src.data.providers.base", "base provider"),
         ("src.data.providers.firstrate", "firstrate provider"),
         ("src.data.providers.databento", "databento provider"),
+        ("src.data.providers.quantconnect", "quantconnect provider"),
     ]
     for module_name, description in modules_to_test:
         try:
