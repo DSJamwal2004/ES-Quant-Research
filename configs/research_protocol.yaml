@@ -1,0 +1,156 @@
+# ============================================================
+# ES-Quant-Research — Master Research Protocol Specification
+# ============================================================
+# Protocol Version: 1.0.0
+# Asset: CME E-mini S&P 500 Futures (ES)
+# Date Range: 2009-05-01 to 2026-08-25 (4,375 sessions)
+# ============================================================
+
+protocol_version: "1.0.0"
+status: "frozen"
+frozen_date: "2026-08-25"
+
+# ------------------------------------------------------------
+# 1. Temporal Research Partitioning
+# ------------------------------------------------------------
+temporal_splits:
+  train:
+    name: "TRAIN"
+    start_date: "2009-05-01"
+    end_date: "2019-12-31"
+    description: "Post-GFC expansion, Eurozone crisis, 2015-16 energy crash, 2018 volatility"
+    total_sessions: 2698
+    trade_candidates: 297
+
+  development:
+    name: "DEVELOPMENT"
+    start_date: "2020-01-01"
+    end_date: "2022-12-31"
+    description: "COVID-19 market shock & recovery, 2021 bull market, 2022 inflation/hiking regime"
+    total_sessions: 758
+    trade_candidates: 124
+    role: "Model selection, hyperparameter tuning, barrier calibration"
+
+  validation:
+    name: "VALIDATION"
+    start_date: "2023-01-01"
+    end_date: "2024-12-31"
+    description: "AI-driven market expansion, disinflation cycle"
+    total_sessions: 504
+    trade_candidates: 60
+    role: "Pre-final model assessment before holdout"
+
+  final_holdout:
+    name: "FINAL_HOLDOUT"
+    start_date: "2025-01-01"
+    end_date: "2026-08-25"
+    description: "Recent market regime; strictly untouched until final model freeze"
+    total_sessions: 415
+    trade_candidates: 40
+    role: "Evaluated exactly once for final research claims"
+
+# ------------------------------------------------------------
+# 2. Primary Technical Strategy (Frozen Baseline)
+# ------------------------------------------------------------
+primary_strategy:
+  name: "bollinger_mean_reversion"
+  lookback_period: 20
+  num_std: 2.0
+  rules:
+    long: "close[t] < bb_lower[t]"
+    short: "close[t] > bb_upper[t]"
+    flat: "otherwise"
+  execution_contract:
+    decision_time: "close[t] (17:00 ET)"
+    execution_time: "open[t+1]"
+    execution_lag: 1
+
+# ------------------------------------------------------------
+# 3. Triple-Barrier Meta-Labeling Parameters (Frozen)
+# ------------------------------------------------------------
+triple_barrier:
+  volatility_window: 20
+  profit_multiplier: 2.0    # 2.0 * sigma_daily
+  stop_multiplier: 2.0      # 2.0 * sigma_daily
+  vertical_horizon: 10      # 10 trading sessions
+  min_volatility: 0.001     # 0.10% floor
+  vertical_barrier_policy: "failure"  # meta_label = 0 if horizon expires
+  same_bar_ambiguity_policy: "stop_first"  # meta_label = 0 if double breach
+
+# ------------------------------------------------------------
+# 4. Meta-Label Target Semantics
+# ------------------------------------------------------------
+meta_labeling:
+  target_name: "meta_label"
+  type: "binary_classification"
+  values:
+    success: 1   # Expected directional profit barrier touched first
+    failure: 0   # Adverse stop barrier touched first or vertical horizon expired
+  condition: "bb_signal != 0"  # Evaluated ONLY on trade candidates
+
+# ------------------------------------------------------------
+# 5. Cross-Validation & Normalization Protocol
+# ------------------------------------------------------------
+validation_protocol:
+  method: "PurgedGroupTimeSeriesSplit"
+  n_splits: 5
+  purge_overlap: true
+  embargo_pct: 0.01
+  normalization:
+    rule: "Fit scalers strictly within train fold; transform test fold"
+    global_fit_prohibited: true
+
+# ------------------------------------------------------------
+# 6. Evaluation Metrics Protocol
+# ------------------------------------------------------------
+metrics:
+  machine_learning:
+    - "log_loss"
+    - "brier_score"
+    - "pr_auc"
+    - "precision"
+    - "recall"
+    - "f1_score"
+  economic:
+    - "cumulative_return"
+    - "annualized_return"
+    - "sharpe_ratio"
+    - "sortino_ratio"
+    - "max_drawdown"
+    - "calmar_ratio"
+    - "win_rate"
+    - "profit_factor"
+    - "turnover"
+    - "transaction_cost_drag"
+
+# ------------------------------------------------------------
+# 7. Experiment Sequence (E0 to E6)
+# ------------------------------------------------------------
+experiments:
+  - id: "E0"
+    name: "Primary Baseline Strategy Alone (No Meta-Model)"
+    model: null
+  - id: "E1"
+    name: "Logistic Regression Meta-Model (Linear Baseline)"
+    model: "LogisticRegression"
+    features: "Tier_A"
+  - id: "E2"
+    name: "Random Forest Meta-Model (Nonlinear Bagging)"
+    model: "RandomForestClassifier"
+    features: "Tier_A"
+  - id: "E3"
+    name: "XGBoost Meta-Model (Gradient Boosted Trees)"
+    model: "XGBClassifier"
+    features: "Tier_A"
+  - id: "E4"
+    name: "XGBoost + Macroeconomic Features"
+    model: "XGBClassifier"
+    features: "Tier_A_plus_Macro"
+  - id: "E5"
+    name: "XGBoost + Financial Sentiment Features"
+    model: "XGBClassifier"
+    features: "Tier_A_plus_Sentiment"
+  - id: "E6"
+    name: "Full Multimodal Meta-Model (Technical + Macro + Sentiment)"
+    model: "XGBClassifier"
+    features: "Tier_A_B_Macro_Sentiment"

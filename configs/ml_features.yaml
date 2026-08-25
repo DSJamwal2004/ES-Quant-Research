@@ -1,0 +1,131 @@
+# ============================================================
+# ES-Quant-Research — Machine Learning Feature Registry & Tiers
+# ============================================================
+# Protocol Version: 1.0.0
+# Classifies all 42 engineered features into Core, Candidate, and Experimental tiers.
+# ============================================================
+
+version: "1.0.0"
+status: "frozen"
+
+# ------------------------------------------------------------
+# Tier A — Core Features (13 Features)
+# Highly interpretable, low multicollinearity, stationary, non-redundant.
+# ------------------------------------------------------------
+tier_a_core:
+  - name: "return_1d"
+    category: "returns"
+    formula: "close[t] / close[t-1] - 1"
+    lookback: 1
+    description: "1-day price return"
+
+  - name: "return_5d"
+    category: "momentum"
+    formula: "close[t] / close[t-5] - 1"
+    lookback: 5
+    description: "1-week price momentum"
+
+  - name: "return_20d"
+    category: "momentum"
+    formula: "close[t] / close[t-20] - 1"
+    lookback: 20
+    description: "1-month price momentum"
+
+  - name: "dist_sma_20"
+    category: "trend"
+    formula: "(close - sma_20) / sma_20"
+    lookback: 20
+    description: "Normalized percentage distance from 20-day mean"
+
+  - name: "dist_sma_50"
+    category: "trend"
+    formula: "(close - sma_50) / sma_50"
+    lookback: 50
+    description: "Normalized percentage distance from 50-day mean"
+
+  - name: "bb_pct_b"
+    category: "bollinger"
+    formula: "(close - lower) / (upper - lower)"
+    lookback: 20
+    description: "Normalized position within Bollinger envelope"
+
+  - name: "bb_bandwidth"
+    category: "bollinger"
+    formula: "(upper - lower) / middle"
+    lookback: 20
+    description: "Bollinger volatility squeeze indicator"
+
+  - name: "rsi_14"
+    category: "oscillator"
+    formula: "Wilder smoothed RSI"
+    lookback: 14
+    description: "14-day Relative Strength Index (0 to 100)"
+
+  - name: "macd_hist"
+    category: "momentum"
+    formula: "MACD line - Signal line"
+    lookback: 35
+    description: "MACD momentum acceleration histogram"
+
+  - name: "vol_realized_20d"
+    category: "volatility"
+    formula: "20-day rolling std of log returns"
+    lookback: 20
+    description: "Realized daily price volatility"
+
+  - name: "vol_ewma_annualized"
+    category: "volatility"
+    formula: "EWMA lambda=0.94 annualized vol"
+    lookback: 32
+    description: "Responsive RiskMetrics volatility"
+
+  - name: "natr_14"
+    category: "volatility"
+    formula: "ATR_14 / close * 100"
+    lookback: 14
+    description: "Normalized Average True Range (% of price)"
+
+  - name: "vol_ratio_20"
+    category: "volume"
+    formula: "volume / SMA_20(volume)"
+    lookback: 20
+    description: "Relative volume participation intensity"
+
+# ------------------------------------------------------------
+# Tier B — Candidate Features (14 Features)
+# Secondary or moderately correlated features reserved for ablation studies.
+# ------------------------------------------------------------
+tier_b_candidate:
+  - "log_return_1d"
+  - "return_10d"
+  - "sma_20"
+  - "sma_50"
+  - "ema_20"
+  - "ema_50"
+  - "macd_line"
+  - "macd_signal"
+  - "vol_realized_30d"
+  - "vol_annualized_20d"
+  - "vol_annualized_30d"
+  - "vol_parkinson_20d"
+  - "vol_parkinson_30d"
+  - "atr_14"
+  - "vol_sma_20"
+
+# ------------------------------------------------------------
+# Tier C — Experimental Features (Planned for Later Milestones)
+# Macroeconomic, Sentiment, Alternative Data, Non-Linear Features.
+# ------------------------------------------------------------
+tier_c_experimental:
+  macroeconomic:
+    - "fed_funds_effective_rate"
+    - "us_10y_yield"
+    - "us_2y_10y_yield_spread"
+    - "cpi_yoy_inflation"
+    - "vix_term_structure"
+  sentiment:
+    - "finbert_daily_news_score"
+    - "alfred_macro_sentiment_index"
+  structural:
+    - "fracdiff_d_close"
+    - "hmm_regime_state"
