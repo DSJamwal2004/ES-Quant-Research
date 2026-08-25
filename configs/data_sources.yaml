@@ -1,0 +1,87 @@
+# ============================================================
+# ES-Quant-Research — Data Sources Configuration
+# ============================================================
+# Documents intended data sources only.
+# No credentials are stored here.
+# Status values: pending_verification | verified | unavailable
+# ============================================================
+
+# ------------------------------------------------------------
+# Market Data — ES Futures
+# ------------------------------------------------------------
+market:
+  primary_provider: FirstRate
+  primary_provider_url: https://firstratedata.com
+  primary_provider_notes: >
+    FirstRate provides daily continuous ES futures data.
+    Adjusted continuous contracts are preferred to avoid roll distortions.
+    Credentials required (see .env.example for FIRSTRATE_API_KEY).
+  status: pending_verification
+
+  validation_provider: Databento
+  validation_provider_url: https://databento.com
+  validation_provider_notes: >
+    Databento provides high-quality MBO/MBP futures data via dbn SDK.
+    Used to cross-validate pricing and volume against primary source.
+    Credentials required (see .env.example for DATABENTO_API_KEY).
+  validation_status: pending_verification
+
+  instrument: ES
+  instrument_full: "E-mini S&P 500 Futures"
+  exchange: CME
+  tick_size: 0.25
+  tick_value_usd: 12.50
+  contract_multiplier: 50
+
+# ------------------------------------------------------------
+# Macroeconomic Data — ALFRED / FRED
+# ------------------------------------------------------------
+macro:
+  provider: ALFRED
+  provider_url: https://alfred.stlouisfed.org
+  provider_notes: >
+    ALFRED (Archival Federal Reserve Economic Data) provides point-in-time
+    vintage data for macroeconomic series. This is critical for avoiding
+    look-ahead bias — using revised values that were not available at decision time.
+    API access via FRED_API_KEY (see .env.example).
+  status: pending_verification
+
+  planned_series:
+    - UNRATE   # Unemployment Rate
+    - CPIAUCSL # CPI All Items
+    - FEDFUNDS # Federal Funds Rate
+    - GDPC1    # Real GDP
+    - ISM_MAN  # ISM Manufacturing PMI
+  series_note: Final series selection subject to analysis; listed as initial candidates only.
+
+# ------------------------------------------------------------
+# News / Sentiment Data — Tiingo
+# ------------------------------------------------------------
+news:
+  provider: Tiingo
+  provider_url: https://api.tiingo.com
+  provider_notes: >
+    Tiingo provides financial news articles and metadata.
+    Used as input to FinBERT sentiment analysis in a later milestone.
+    Credentials required (see .env.example for TIINGO_API_KEY).
+  status: pending_verification
+
+# ------------------------------------------------------------
+# NLP Model — FinBERT
+# ------------------------------------------------------------
+nlp:
+  model: ProsusAI/finbert
+  model_source: https://huggingface.co/ProsusAI/finbert
+  model_notes: >
+    FinBERT is a BERT model pre-trained on financial text for sentiment analysis.
+    Will be applied to Tiingo news in a later milestone (NOT in Stage 0-1).
+  status: planned
+  install_stage: "3+"
+
+# ------------------------------------------------------------
+# Status Legend
+# ------------------------------------------------------------
+# pending_verification: Source identified but not yet tested locally
+# verified: Successfully downloaded and validated sample data
+# unavailable: Tested and access confirmed unavailable
+# planned: Intentionally deferred to a future milestone

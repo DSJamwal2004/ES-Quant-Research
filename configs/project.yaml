@@ -1,0 +1,39 @@
+# ============================================================
+# ES-Quant-Research — Project Configuration
+# ============================================================
+# Non-secret project metadata and research settings.
+# Do NOT place credentials or API keys here.
+# ============================================================
+
+project:
+  name: ES-Quant-Research
+  version: "0.1.0"
+  stage: "0-1"
+  description: >
+    AI/ML-assisted quantitative research system for E-mini S&P 500 Futures (ES).
+    Investigates whether point-in-time macroeconomic data and financial-news sentiment
+    improve risk-adjusted performance of a technical ES strategy under an XGBoost
+    meta-model with leakage-resistant validation.
+  asset: ES
+  asset_full_name: "E-mini S&P 500 Futures"
+  frequency: daily
+  timezone: America/New_York
+
+data:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  external_dir: data/external
+
+research:
+  primary_market: ES
+  secondary_markets:
+    - CL  # Crude Oil Futures (potential macro feature)
+    - VX  # VIX Futures (volatility regime)
+  benchmark: SPY  # Used only as benchmark comparison, not primary asset
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  datefmt: "%Y-%m-%d %H:%M:%S"
+  log_dir: logs

@@ -1,0 +1,76 @@
+# Dataset Metadata Template
+# ============================================================
+# Use this template to document each downloaded dataset.
+# Copy to data/raw/<provider>/<dataset_name>.yaml and fill in.
+# Do NOT commit real credentials or license keys.
+# ============================================================
+
+# --- Provenance ---
+provider: "FirstRate"                    # Data vendor name
+dataset: "ES Daily Continuous Futures"   # Dataset name / product name
+instrument: "ES"                         # Instrument identifier
+symbol: "ES1!"                           # Vendor ticker symbol (e.g. ES1!, ESH24)
+
+# --- Coverage ---
+date_range:
+  start: null                            # First available date (YYYY-MM-DD)
+  end: null                              # Last available date (YYYY-MM-DD)
+  row_count: null                        # Total rows in dataset
+
+# --- Technical details ---
+frequency: "daily"                       # Granularity: tick, 1min, daily, weekly
+timezone: "America/New_York"             # Timezone of timestamps
+adjustment: "back-adjusted"              # Price adjustment: none, back-adjusted, ratio
+currency: "USD"                          # Price currency
+price_unit: "index_points"              # Unit of price columns
+
+# --- Session ---
+session: "RTH"                           # RTH (09:30-16:00 ET) or Globex (all sessions)
+
+# --- Download info ---
+download_date: null                      # ISO 8601 UTC: e.g. 2024-01-15T14:32:00Z
+download_method: "manual"               # manual | api | sftp
+download_by: null                        # initials or system identifier
+
+# --- Integrity ---
+checksum:
+  algorithm: "sha256"
+  value: null                            # SHA-256 hex digest of raw file
+
+# --- File info ---
+file_path: null                          # Relative path from project root: data/raw/firstrate/...
+file_format: "csv"                       # csv | parquet | zip | dbn
+file_size_bytes: null                    # File size after download
+
+# --- Schema (fill after inspection) ---
+columns_raw: []                          # Actual column names from vendor file
+columns_canonical:
+  - timestamp
+  - open
+  - high
+  - low
+  - close
+  - volume
+  - open_interest                        # Remove if not available
+
+# --- Licensing ---
+license: "commercial"                    # commercial | public domain | cc-by | proprietary
+license_notes: >
+  Dataset obtained under commercial license from FirstRate Data.
+  Do not redistribute. Do not commit to public repositories.
+  See vendor terms of service for restrictions.
+
+# --- Validation ---
+validation_status: null                  # passed | failed | pending
+validation_date: null                    # Date validation was last run (YYYY-MM-DD)
+validation_errors: []                    # List of validation errors found on last run
+
+# --- Notes ---
+notes: >
+  Replace this with any vendor-specific notes:
+  - Known data quality issues
+  - Roll dates if continuous contract
+  - Price adjustment method details
+  - Holiday handling
+  - Known missing dates
+  - Comparison vs reference source
