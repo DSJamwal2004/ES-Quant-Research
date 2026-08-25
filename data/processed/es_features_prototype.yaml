@@ -1,7 +1,7 @@
 dataset_name: es_features_prototype
 version: 1.0.0
 status: derived_features_prototype
-created_at_utc: '2026-08-25T15:27:55.822294+00:00'
+created_at_utc: '2026-08-25T15:36:28.719308+00:00'
 source_dataset: es_daily_canonical.parquet
 temporal:
   start_timestamp: '2024-01-02 00:00:00-05:00'

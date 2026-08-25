@@ -1,0 +1,13 @@
+dataset_name: es_features_full
+version: 1.0.0
+status: derived_features_full
+created_at_utc: '2026-08-25T15:38:09.218120+00:00'
+temporal:
+  start_timestamp: '2009-05-01 00:00:00-04:00'
+  end_timestamp: '2026-08-25 00:00:00-04:00'
+  total_sessions: 4375
+artifact:
+  file_name: es_features_full.parquet
+  checksum_sha256: cdaeea46830e283ec8340b2629d305f23c1996ea2c7f0e9c18c843e40b6499a0
+  file_size_bytes: 1561813
+  column_count: 42

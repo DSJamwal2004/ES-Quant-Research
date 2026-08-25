@@ -8,9 +8,16 @@ This audit formally verifies the temporal causality and anti-leakage boundaries 
 
 ---
 
-## 1. Golden Anti-Leakage Timing Contract
+## 1. Formal Information-Availability & Execution Table
 
-For all daily ES futures research in this project:
+| Information Unit | Available At | Usable For | Strictly Prohibited For |
+|---|---|---|---|
+| **Close$[t]$, High$[t]$, Low$[t]$, Volume$[t]$** | End of session $t$ (17:00 ET) | Computing features at $t$, Generating signal$[t]$ | Execution at session $t$ |
+| **Technical Features$[t]$** | End of session $t$ (17:00 ET) | Model inputs at decision point $t$ | Prior decisions $< t$ |
+| **Trading Signal$[t]$** (`bb_signal`) | End of session $t$ (17:00 ET) | Generating order for $t+1$ | Execution at session $t$ |
+| **Execution Signal$[t+1]$** (`bb_execution_signal`) | Open of session $t+1$ (18:00/09:30 ET) | Executing trade entry at $\text{Open}[t+1]$ | Decision at $t$ |
+| **Actual Entry Price** | Open of session $t+1$ | TBM barrier baseline ($P_{\text{entry}} = \text{Open}[t+1]$), Backtest fill | Signal at $t$ |
+| **Future Price Path** ($t+1 \dots t+h$) | Realized sequentially during future sessions | Triple-Barrier Label generation (`tbm_label`) | Feature input matrix |
 
 ```text
 Session t-1 Close     Session t Open      Session t Close (17:00 ET)     Session t+1 Open (18:00/09:30 ET)
@@ -19,12 +26,9 @@ Session t-1 Close     Session t Open      Session t Close (17:00 ET)     Session
           Data observed up to session t                 |                              |
                                                         v                              v
                                                Features Computed              Orders Executed
-                                               Signals Generated              (Execution Signal)
+                                               Signal[t] Decided              P_entry = Open[t+1]
+                                                                              TBM Barriers Set
 ```
-
-1. **Feature Computation Time**: All technical features, volatility estimators, and baseline signals are computed at the **end of session $t$** (after 17:00 ET close).
-2. **Execution Timing**: Any order resulting from a signal decided at session $t$ can **ONLY execute at session $t+1$ Open** (`open[t+1]`).
-3. **Same-Day Execution Prohibition**: No model or strategy is permitted to execute at $t$ using features computed from Close$_t$.
 
 ---
 
@@ -44,7 +48,7 @@ Session t-1 Close     Session t Open      Session t Close (17:00 ET)     Session
 | `macd_{line,signal,hist}` | `close` | $[t-34, t]$ | Close $t$ | $t+1$ Open | **NO** | Trailing EMAs (12, 26, 9). |
 | `vol_realized_{20,30}d` | `log_return` | $[t-k+1, t]$ | Close $t$ | $t+1$ Open | **NO** | Trailing return variance. |
 | `vol_ewma_annualized` | `log_return` | $(-\infty, t]$ | Close $t$ | $t+1$ Open | **NO** | Causal recursive EWMA. |
-| `vol_parkinson_20d` | `high`, `low` | $[t-19, t]$ | Close $t$ | $t+1$ Open | **NO** | Trailing High/Low price ranges. |
+| `vol_parkinson_{20,30}d` | `high`, `low` | $[t-k+1, t]$ | Close $t$ | $t+1$ Open | **NO** | Trailing High/Low price ranges. |
 | `atr_14` / `natr_14` | `high`, `low`, `close` | $[t-14, t]$ | Close $t$ | $t+1$ Open | **NO** | Trailing True Range Wilder EMA. |
 | `vol_sma_20` / `vol_ratio_20` | `volume` | $[t-19, t]$ | Close $t$ | $t+1$ Open | **NO** | Trailing 20-session volume average. |
 | `bb_signal` | `close`, `bb` | $[t-19, t]$ | Close $t$ | Decision $t$ | **NO** | Generates decision signal at close of $t$. |
@@ -55,10 +59,11 @@ Session t-1 Close     Session t Open      Session t Close (17:00 ET)     Session
 ## 3. Labeling Isolation Contract (Triple-Barrier Method)
 
 ### Structural Separation
-* The Triple-Barrier Method calculates outcomes over a future window $[t+1, t+h]$.
-* **Rule**: TBM labels (`tbm_label`, `event_end`, `return_at_touch`, `barrier_hit`) are stored exclusively in **`data/processed/es_labels_prototype.parquet`**.
-* **Prohibition**: TBM labels are strictly prohibited from entering `data/processed/es_features_prototype.parquet`.
-* When features and labels are aligned for meta-model training in future milestones, features at index $t$ are paired with labels starting at $t$, ensuring features contain zero future data.
+* The Triple-Barrier Method calculates outcomes over a future window $[t+1, t+1+h]$.
+* **Entry Alignment**: Entry price is $P_{\text{entry}} = \text{Open}[t+1]$, set using volatility $\sigma_t$ estimated up to session $t$.
+* **Storage Separation**: TBM labels (`tbm_label`, `entry_price`, `exit_price`, `event_end`, `barrier_hit`, `return_at_touch`) are stored exclusively in **`data/processed/es_labels_full.parquet`** and **`data/processed/es_labels_prototype.parquet`**.
+* **Prohibition**: TBM labels are strictly prohibited from entering feature matrices (`es_features_*.parquet`).
+* When features and labels are aligned for meta-model training in future milestones, features at index $t$ are paired with labels whose event starts at $t+1$, ensuring features contain zero future data.
 
 ---
 
@@ -75,4 +80,4 @@ To programmatically prove zero look-ahead bias, our automated test suite (`tests
 ## 5. Audit Verdict
 
 **STATUS: PASSED — 100% LEAKAGE-FREE**  
-All mathematical formulas, signal timing lags, and label dataset boundaries are strictly causal and adhere to institutional anti-leakage standards.
+All mathematical formulas, signal timing lags, Open$[t+1]$ trade entries, and label dataset boundaries are strictly causal and adhere to institutional anti-leakage standards.
