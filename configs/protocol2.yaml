@@ -1,0 +1,30 @@
+protocol_version: "2.0.0"
+status: "frozen_primary_strategy"
+created_at_utc: "2026-08-25T22:07:30Z"
+selection_evidence: "Train (2009-2019) + Development (2020-2022) only. Validation strictly quarantined prior to freeze."
+
+primary_strategy:
+  name: "donchian_breakout"
+  family: "trend_following_breakout"
+  lookback: 20
+  execution:
+    decision: "close_t"
+    entry: "open_t_plus_1"
+    order_type: "market_on_open"
+
+triple_barrier_method:
+  profit_target_multiplier: 2.0
+  stop_loss_multiplier: 2.0
+  vertical_barrier_sessions: 10
+  volatility_estimator: "rolling_std_20d"
+  same_bar_ambiguity: "stop_first"
+  vertical_barrier_policy: "failure"
+
+transaction_friction:
+  base_round_turn_cost_dollars: 16.20
+  conservative_round_turn_cost_dollars: 28.70
+
+quarantine_rules:
+  final_holdout_start: "2025-01-01"
+  final_holdout_end: "2026-08-25"
+  isolation_policy: "strictly_untouched_until_stage_4_completion"
