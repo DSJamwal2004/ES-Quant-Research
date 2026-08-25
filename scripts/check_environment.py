@@ -250,6 +250,13 @@ def check_src_imports(project_root: Path, failures: list[str]) -> None:
         ("src.data.providers.firstrate", "firstrate provider"),
         ("src.data.providers.databento", "databento provider"),
         ("src.data.providers.quantconnect", "quantconnect provider"),
+        ("src.features", "features package"),
+        ("src.features.returns", "returns module"),
+        ("src.features.volatility", "volatility module"),
+        ("src.features.technical", "technical indicators module"),
+        ("src.features.signals", "signals module"),
+        ("src.labeling", "labeling package"),
+        ("src.labeling.triple_barrier", "triple barrier module"),
     ]
     for module_name, description in modules_to_test:
         try:

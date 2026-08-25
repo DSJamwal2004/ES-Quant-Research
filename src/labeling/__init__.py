@@ -1,4 +1,13 @@
 """
-src.labeling — Triple-Barrier labeling and meta-label generation (planned for Stage 3+).
+src.labeling — Financial time series labeling package (Triple-Barrier Method).
 """
-# Placeholder — implementation deferred to Stage 3+.
+
+from src.labeling.triple_barrier import (
+    BarrierEvent,
+    generate_triple_barrier_labels,
+)
+
+__all__ = [
+    "BarrierEvent",
+    "generate_triple_barrier_labels",
+]

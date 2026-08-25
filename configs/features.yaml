@@ -1,0 +1,119 @@
+# ============================================================
+# ES-Quant-Research — Feature & Labeling Registry Configuration
+# ============================================================
+# Documents all technical features, indicators, signal generators,
+# and Triple-Barrier labeling parameters.
+# ============================================================
+
+version: "1.0.0"
+asset: "ES"
+frequency: "daily"
+timezone: "America/New_York"
+
+# ------------------------------------------------------------
+# 1. Return Calculations
+# ------------------------------------------------------------
+returns:
+  price_column: "close"
+  horizons:
+    - 1   # 1-session return (return_1d, log_return_1d)
+    - 5   # 1-week return (return_5d, log_return_5d)
+    - 10  # 2-week return (return_10d, log_return_10d)
+    - 20  # 1-month return (return_20d, log_return_20d)
+
+# ------------------------------------------------------------
+# 2. Trend Features
+# ------------------------------------------------------------
+trend:
+  sma:
+    - name: "sma_20"
+      window: 20
+      description: "20-session Simple Moving Average"
+    - name: "sma_50"
+      window: 50
+      description: "50-session Simple Moving Average"
+  ema:
+    - name: "ema_20"
+      span: 20
+      description: "20-session Exponential Moving Average"
+    - name: "ema_50"
+      span: 50
+      description: "50-session Exponential Moving Average"
+  distances:
+    - name: "dist_sma_20"
+      reference: "sma_20"
+      formula: "(close - sma_20) / sma_20"
+    - name: "dist_sma_50"
+      reference: "sma_50"
+      formula: "(close - sma_50) / sma_50"
+
+# ------------------------------------------------------------
+# 3. Bollinger Bands
+# ------------------------------------------------------------
+bollinger_bands:
+  window: 20
+  num_std: 2.0
+  features:
+    - "bb_middle"     # SMA_20
+    - "bb_upper"      # SMA_20 + 2.0 * sigma
+    - "bb_lower"      # SMA_20 - 2.0 * sigma
+    - "bb_pct_b"      # (close - lower) / (upper - lower)
+    - "bb_bandwidth"  # (upper - lower) / middle
+
+# ------------------------------------------------------------
+# 4. Momentum & Oscillators
+# ------------------------------------------------------------
+momentum:
+  rsi:
+    window: 14
+    smoothing: "wilder"
+  macd:
+    fast_span: 12
+    slow_span: 26
+    signal_span: 9
+
+# ------------------------------------------------------------
+# 5. Volatility Estimators
+# ------------------------------------------------------------
+volatility:
+  windows:
+    - 20
+    - 30
+  ewma_lambda: 0.94
+  annualization_factor: 252
+  atr:
+    window: 14
+    smoothing: "wilder"
+
+# ------------------------------------------------------------
+# 6. Volume Indicators
+# ------------------------------------------------------------
+volume:
+  sma_window: 20
+  features:
+    - "vol_sma_20"
+    - "vol_ratio_20"
+
+# ------------------------------------------------------------
+# 7. Primary Technical Signal (Bollinger Mean Reversion)
+# ------------------------------------------------------------
+signals:
+  primary:
+    name: "bollinger_mean_reversion"
+    lookback: 20
+    num_std: 2.0
+    rules:
+      long: "close < bb_lower"
+      short: "close > bb_upper"
+      flat: "otherwise"
+    execution_lag: 1  # signal at close[t] executed at open[t+1]
+
+# ------------------------------------------------------------
+# 8. Triple-Barrier Labeling Parameters (De Prado)
+# ------------------------------------------------------------
+triple_barrier:
+  volatility_window: 20
+  profit_multiplier: 1.5   # Upper barrier = P_0 * (1 + 1.5 * sigma_t)
+  stop_multiplier: 1.0     # Lower barrier = P_0 * (1 - 1.0 * sigma_t)
+  vertical_horizon: 10     # Max holding period = 10 trading sessions
+  min_volatility: 0.001    # Daily volatility floor (0.10%)
