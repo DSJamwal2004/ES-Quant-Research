@@ -1,9 +1,10 @@
 # ES-Quant-Research
 
 > **AI/ML-Assisted Quantitative Research & Meta-Labeling Framework for E-mini S&P 500 Futures (ES)**  
-> *A rigorously audited, leakage-resistant quantitative research pipeline and Vercel-ready research application foundation.*
+> *A rigorously audited, leakage-resistant quantitative research pipeline and interactive web application platform.*
 
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://www.python.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.3-black.svg)](https://nextjs.org/)
 [![Tests](https://img.shields.io/badge/Tests-174%20Passed%20%7C%200%20Failed-brightgreen.svg)]()
 [![Status](https://img.shields.io/badge/Protocol-2.0.0%20%7C%20Frozen-purple.svg)]()
 [![Verdict](https://img.shields.io/badge/Final%20Holdout-Category%20B%20(Inconclusive)-orange.svg)]()
@@ -12,7 +13,7 @@
 
 ## 1. Project Overview
 
-**ES-Quant-Research** is an institutional-grade quantitative research framework designed to investigate whether machine learning meta-models (López de Prado's Meta-Labeling architecture) can improve the risk-adjusted performance of simple technical futures strategies under realistic transaction costs, slippage drag, and strict leakage-resistant temporal isolation.
+**ES-Quant-Research** is an institutional-grade quantitative research framework and interactive exploration platform designed to investigate whether machine learning meta-models (Marcos López de Prado's Meta-Labeling architecture) can improve the risk-adjusted performance of technical futures strategies under realistic transaction costs, slippage drag, and strict leakage-resistant temporal isolation.
 
 The project prioritizes **methodological correctness over optimism**, **scientific rigor over hype**, and **out-of-sample reproducibility over backtest curve-fitting**.
 
@@ -129,19 +130,47 @@ To guarantee zero look-ahead bias and prevent overfitting, the 4,375-session ES 
 
 ```text
 ES-Quant-Research/
-├── app/                           # Vercel / Next.js Web Application Layer
-│   └── api/                       # Next.js App Router API Routes
+├── app/                           # Next.js App Router Frontend & API Layer
+│   ├── layout.tsx                 # Root layout & custom typography
+│   ├── page.tsx                   # Main interactive research platform page
+│   ├── globals.css                # Tailwind CSS styling tokens
+│   ├── fonts/                     # Self-hosted typography (Archivo, Fraunces, JetBrains Mono)
+│   └── api/                       # 14 Serverless REST API Routes
 │       ├── data/                  # Precomputed read-only JSON research artifacts
+│       ├── candidates/route.ts    # GET /api/candidates
+│       ├── features/route.ts      # GET /api/features
+│       ├── friction-stress/       # GET /api/friction-stress
+│       ├── holdout/route.ts       # GET /api/holdout
+│       ├── holdout-access/        # GET /api/holdout-access
+│       ├── model/route.ts         # GET /api/model
+│       ├── model-results/         # GET /api/model-results
 │       ├── overview/route.ts      # GET /api/overview
 │       ├── research-history/      # GET /api/research-history
-│       ├── strategy/route.ts      # GET /api/strategy
-│       ├── model/route.ts         # GET /api/model
-│       ├── validation/route.ts    # GET /api/validation
-│       ├── holdout/route.ts       # GET /api/holdout
 │       ├── risk/route.ts          # GET /api/risk
+│       ├── strategy/route.ts      # GET /api/strategy
 │       ├── stress-tests/route.ts  # GET /api/stress-tests
-│       └── features/route.ts      # GET /api/features
+│       ├── trade-replay/route.ts  # GET /api/trade-replay
+│       └── validation/route.ts    # GET /api/validation
 ├── artifacts/                     # Published read-only JSON research artifacts
+├── components/                    # React UI Components & Interactive Labs
+│   ├── layout/Container.tsx       # Layout container wrapper
+│   ├── motion/Reveal.tsx          # Scroll-triggered reveal animations
+│   ├── navigation/StageRail.tsx   # Persistent stage-by-stage rail navigation
+│   ├── sections/                  # Interactive Research Labs & Presentation Sections
+│   │   ├── Hero.tsx               # Executive hero header & key metrics
+│   │   ├── ResearchEvolution.tsx  # Protocol 1.0 vs 2.0 narrative
+│   │   ├── StrategyExplorer.tsx   # Strategy Lab (lookback sensitivity & baseline)
+│   │   ├── MetaLabeling.tsx       # Meta-Labeling Lab (candidate filtering & replay)
+│   │   ├── FeatureCatalog.tsx     # 13 Tier-A feature documentation
+│   │   ├── LeakageControl.tsx     # Anti-leakage timeline & partition isolation
+│   │   ├── ValidationSection.tsx  # Out-of-sample validation metrics
+│   │   ├── FinalHoldout.tsx       # Sealed holdout results & audit integrity
+│   │   ├── RiskSection.tsx        # Risk Simulator (volatility targeting calculator)
+│   │   ├── StressTesting.tsx      # Multi-regime stress test matrices
+│   │   ├── WhatMLAdded.tsx        # Quantitative attribution summary
+│   │   ├── Conclusions.tsx        # Final research conclusions & lessons
+│   │   └── SiteFooter.tsx         # Platform footer & citations
+│   └── ui/                        # Reusable atomic UI elements (ReplayChart, ProbabilityMeter, etc.)
 ├── configs/                       # Immutable YAML protocol & feature configurations
 │   ├── ml_features.yaml           # 13 Tier-A feature definitions
 │   ├── protocol2.yaml             # Frozen Protocol 2.0 configuration
@@ -149,14 +178,23 @@ ES-Quant-Research/
 ├── data/                          # Data store (raw data isolated, processed canonicals)
 ├── experiments/                   # Stage-by-stage cryptographic JSON experiment outputs
 │   ├── stage4d/                   # Final frozen system specifications & stress tests
-│   └── stage5/                    # Immutable final holdout results & access audit
+│   ├── stage5/                    # Immutable final holdout results & access audit
+│   └── productization/            # Candidate explorer & trade replay display windows
+├── lib/                           # Typed accessors, animations, and cross-Lab state
+│   ├── candidate-bridge.tsx       # Cross-Lab candidate inspection bridge
+│   ├── data.ts                    # Typed data layer connecting to JSON artifacts
+│   ├── motion.ts                  # GSAP motion presets & reduced motion checks
+│   ├── sections.ts                # Stage navigation definitions
+│   └── types.ts                   # Comprehensive TypeScript definitions
 ├── reports/                       # Formal quantitative research audit reports (40+ reports)
 │   ├── frozen_system_contract.md  # Authoritative Protocol 2.0 system contract
 │   ├── final_holdout_results.md   # Stage 5 final holdout report
 │   ├── stage4d_stress_test.md     # Stage 4D stress testing report
 │   └── productization_status.md   # Productization & backend status report
 ├── scripts/                       # Orchestrators and artifact publishing tools
-│   └── build_app_artifacts.py     # Compiles read-only JSON artifacts for Vercel
+│   ├── build_app_artifacts.py     # Compiles read-only JSON artifacts for Vercel
+│   ├── build_candidate_explorer_data.py # Derives candidate browsing dataset
+│   └── build_trade_replay_data.py # Derives OHLCV trade replay windows
 ├── src/                           # Modular Reusable Python Source Architecture
 │   ├── data/                      # Data loaders, providers, schema validators
 │   ├── strategy/                  # 20-Day Donchian Breakout strategy engine
@@ -175,12 +213,13 @@ ES-Quant-Research/
 
 ### Prerequisites
 * Python 3.11+ (Python 3.14 recommended)
+* Node.js 20+ & npm
 * Git
 
-### Local Environment Setup
+### Local Environment Setup (Backend / Python)
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/ES-Quant-Research.git
+git clone https://github.com/DSJamwal2004/ES-Quant-Research.git
 cd ES-Quant-Research
 
 # Create and activate virtual environment
@@ -193,15 +232,30 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
+### Local Environment Setup (Frontend / Next.js)
+```bash
+# Install frontend dependencies cleanly from package-lock.json
+npm ci
+
+# Start local Next.js development server (Turbopack)
+npm run dev
+
+# Open http://localhost:3000 in your browser
+```
+
 ### Running Test Suite & Quality Gates
 ```bash
-# Run all 174 automated unit, regression, and golden reference tests
+# Run all 174 automated unit, regression, and golden reference Python tests
 pytest
 
-# Run environment and data availability checks
-python scripts/check_environment.py
-python scripts/check_data.py
-python -m compileall src scripts tests
+# Run frontend TypeScript typecheck
+npm run typecheck
+
+# Run frontend ESLint check
+npm run lint
+
+# Run Next.js production build
+npm run build
 ```
 
 ### Building Application Artifacts
@@ -229,6 +283,7 @@ The web application API is designed for **Vercel serverless deployment**. All en
 * `GET /api/friction-stress` — Transaction-cost sensitivity sweep over the Validation-period sample.
 * `GET /api/features` — Detailed documentation of the 13 Tier-A technical features.
 * `GET /api/candidates` — Per-candidate detail (features, probability, decision, real outcome) for Development and Final Holdout, powering the Meta-Labeling and Strategy Labs. Re-derived for display from frozen, already-published code — see `scripts/build_candidate_explorer_data.py`.
+* `GET /api/trade-replay` — OHLCV candlestick price windows around candidate entries for the Trade Replay viewer.
 
 ---
 
