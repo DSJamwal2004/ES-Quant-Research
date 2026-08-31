@@ -1,7 +1,7 @@
 # ES-Quant-Research
 
-> **AI/ML-Assisted Quantitative Research & Meta-Labeling Framework for E-mini S&P 500 Futures (ES)**  
-> *A rigorously audited, leakage-resistant quantitative research pipeline and interactive web application platform.*
+> **Interactive Quantitative Research Platform & Meta-Labeling Framework for E-mini S&P 500 Futures (ES)**  
+> *A rigorously audited, leakage-resistant quantitative research pipeline and interactive web laboratory.*
 
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://www.python.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16.3-black.svg)](https://nextjs.org/)
@@ -11,15 +11,75 @@
 
 ---
 
-## 1. Project Overview
+## Live Demo
 
-**ES-Quant-Research** is an institutional-grade quantitative research framework and interactive exploration platform designed to investigate whether machine learning meta-models (Marcos López de Prado's Meta-Labeling architecture) can improve the risk-adjusted performance of technical futures strategies under realistic transaction costs, slippage drag, and strict leakage-resistant temporal isolation.
+> 🚀 **[Open the Interactive Research Platform](https://your-vercel-deployment.vercel.app)** *(Replace with your live Vercel URL)*
 
-The project prioritizes **methodological correctness over optimism**, **scientific rigor over hype**, and **out-of-sample reproducibility over backtest curve-fitting**.
+*The application is an **interactive quantitative research laboratory** for exploring published research artifacts, historical candidate trade distributions, model decisions, and risk simulations. It is not a live trading system, does not connect to brokerages, and does not generate real-time trading signals.*
 
 ---
 
-## 2. Market Selection: E-mini S&P 500 Futures (ES)
+## 1. Project Overview
+
+**ES-Quant-Research** is an institutional-grade quantitative research framework and interactive exploration platform designed to investigate whether machine learning meta-models (Marcos López de Prado's Meta-Labeling architecture) can improve the risk-adjusted performance of systematic futures strategies under realistic transaction costs, slippage drag, and strict leakage-resistant temporal isolation.
+
+The project prioritizes **methodological correctness over optimism**, **scientific rigor over hype**, and **out-of-sample reproducibility over backtest curve-fitting**.
+
+### Key Highlights
+* **Real Continuous Futures**: 16+ years of continuous daily E-mini S&P 500 Futures (ES) data (2009–2026).
+* **Point-in-Time Discipline**: Signals decided strictly at $\text{Close}[t]$ and executed at next-session $\text{Open}[t+1]$ with zero look-ahead bias.
+* **Two-Stage ML Architecture**: Side-conditioned Triple-Barrier Method labeling with low-variance Random Forest meta-filtering.
+* **Volatility-Targeted Risk Engine**: Continuous volatility parity converted deterministically to integer contract sizes with a strict leverage cap.
+* **Sealed Final Holdout**: A dedicated 20-month out-of-sample period (`2025-01-01` to `2026-08-25`) evaluated exactly once with cryptographic audit trails.
+* **Interactive Research Labs**: Web platform allowing visitors to inspect per-candidate feature snapshots, examine model probability decisions, replay real price charts, and experiment with position sizing formulas.
+
+---
+
+## 2. Explore the Research Platform
+
+The accompanying Next.js web application transforms static research artifacts into an interactive laboratory for quantitative analysis:
+
+| Lab / Experience | What You Can Explore |
+|---|---|
+| **Strategy Lab** | Inspect 20-Day Donchian breakout mechanics, baseline returns, and lookback sensitivity sweeps ($L \in \{15, 20, 25, 30\}$). |
+| **Meta-Labeling Lab** | Browse 74 verified historical candidate trades across Development and Final Holdout, inspect 13-feature snapshots, test custom probability thresholds ($\tau$), and evaluate filtering efficacy. |
+| **Trade Replay** | Replay the real 40-bar OHLCV price action surrounding candidate breakouts with entry timing, profit target ($+2.0\sigma$), stop loss ($-2.0\sigma$), and horizon ($h=10$) markers. |
+| **Risk Simulator** | Experiment with volatility-targeted position sizing by adjusting portfolio equity, target annualized volatility, and contract multipliers in real time. |
+| **Feature Catalog** | Deep dive into the mathematical definitions, economic intuition, and stationarity properties of all 13 frozen Tier-A technical features. |
+| **Leakage Control** | Step through the chronological temporal split timeline and inspect point-in-time safety guarantees. |
+| **Validation Suite** | Review the single out-of-sample stress evaluation (2023–2024), bootstrap confidence intervals, and friction drag sensitivity. |
+| **Final Holdout & Verdict** | Review the sealed 2025–2026 evaluation, trade-by-trade audit log, SHA-256 integrity proofs, and the formal **Category B — Inconclusive** verdict. |
+
+---
+
+## 3. Interactive Platform Preview
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                         INTERACTIVE RESEARCH PLATFORM                            │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+ [ Hero & Research Overview ]
+   Executive KPI ribbon, protocol status badges, and quick navigation rail.
+
+ [ Meta-Labeling Lab ]
+   Interactive candidate filtering, probability histogram, decision threshold slider (τ=0.50),
+   and trade-by-trade feature vector inspection.
+
+ [ Trade Replay Viewer ]
+   Candlestick price path visualizer with entry bar marker, +2.0σ profit barrier,
+   -2.0σ stop barrier, and vertical timeout boundary.
+
+ [ Risk & Volatility Simulator ]
+   Interactive contract sizing calculator displaying dimensional volatility parity,
+   continuous sizing, integer contract clamping, and effective leverage.
+```
+
+*(Screenshots and animated walkthroughs will render directly from the live Vercel deployment)*
+
+---
+
+## 4. Market Selection: E-mini S&P 500 Futures (ES)
 
 The **CME Globex E-mini S&P 500 Futures (ES)** was selected as the primary market for several fundamental quantitative reasons:
 * **Deep Liquidity & Narrow Spreads**: Tight $0.25$ index point bid-ask spread minimizes execution friction.
@@ -29,7 +89,7 @@ The **CME Globex E-mini S&P 500 Futures (ES)** was selected as the primary marke
 
 ---
 
-## 3. The Research Progression: Protocol 1.0 vs Protocol 2.0
+## 5. The Research Progression: Protocol 1.0 vs Protocol 2.0
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────────┐
@@ -62,7 +122,7 @@ Stage 4A evaluated 5 alternative primary strategy hypotheses on Train + Developm
 
 ---
 
-## 4. Meta-Labeling Architecture
+## 6. Meta-Labeling Architecture
 
 Instead of asking a machine learning model to predict the direction of tomorrow's price (a low signal-to-noise problem), the architecture separates the problem into two distinct stages:
 
@@ -89,7 +149,7 @@ Instead of asking a machine learning model to predict the direction of tomorrow'
 
 ---
 
-## 5. Temporal Research Splitting & Anti-Leakage Protocol
+## 7. Temporal Research Splitting & Anti-Leakage Protocol
 
 To guarantee zero look-ahead bias and prevent overfitting, the 4,375-session ES continuous dataset was strictly partitioned into four non-overlapping chronological segments:
 
@@ -107,7 +167,7 @@ To guarantee zero look-ahead bias and prevent overfitting, the 4,375-session ES 
 
 ---
 
-## 6. Final Holdout Evaluation & Authoritative Verdict
+## 8. Final Holdout Evaluation & Authoritative Verdict
 
 ### Final Holdout Performance (`2025-01-01` to `2026-08-25`, 415 Sessions)
 
@@ -126,7 +186,7 @@ To guarantee zero look-ahead bias and prevent overfitting, the 4,375-session ES 
 
 ---
 
-## 7. Repository Architecture
+## 9. Repository Architecture
 
 ```text
 ES-Quant-Research/
@@ -209,7 +269,7 @@ ES-Quant-Research/
 
 ---
 
-## 8. Installation & Quickstart
+## 10. Installation & Quickstart
 
 ### Prerequisites
 * Python 3.11+ (Python 3.14 recommended)
@@ -266,7 +326,7 @@ python scripts/build_app_artifacts.py
 
 ---
 
-## 9. API Reference for Frontend Developers
+## 11. API Reference
 
 The web application API is designed for **Vercel serverless deployment**. All endpoints are deterministic, read-only, and fast ($< 10\text{ms}$ latency):
 
@@ -287,7 +347,7 @@ The web application API is designed for **Vercel serverless deployment**. All en
 
 ---
 
-## 10. Research Limitations & Future Work
+## 12. Research Limitations & Future Work
 
 1. **Trade Sparsity During Persistent Trends**: Donchian channels produce fewer breakout events during calm, grinding bull markets ($\approx 4$ events/year in 2025–2026).
 2. **Execution Timing**: All orders assume execution at the next Globex session open ($\text{Open}[t+1]$). Overnight gap risk remains an empirical factor during macroeconomic announcements.
@@ -298,6 +358,6 @@ The web application API is designed for **Vercel serverless deployment**. All en
 
 ---
 
-## 11. License & Citation
+## 13. License & Citation
 
 MIT License. Designed and developed for rigorous institutional quantitative finance research and academic reproducibility.
