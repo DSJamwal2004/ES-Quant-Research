@@ -13,7 +13,7 @@
 
 ## Live Demo
 
-> 🚀 **[Open the Interactive Research Platform](https://your-vercel-deployment.vercel.app)** *(Replace with your live Vercel URL)*
+> 🚀 **[Open the Interactive Research Platform](https://es-quant-research.vercel.app/)**
 
 *The application is an **interactive quantitative research laboratory** for exploring published research artifacts, historical candidate trade distributions, model decisions, and risk simulations. It is not a live trading system, does not connect to brokerages, and does not generate real-time trading signals.*
 
