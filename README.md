@@ -220,11 +220,15 @@ The web application API is designed for **Vercel serverless deployment**. All en
 * `GET /api/research-history` — Chronological milestone summaries for Stages 0 through 5.
 * `GET /api/strategy` — Donchian lookback sensitivity and baseline comparisons.
 * `GET /api/model` — Random Forest hyperparameters and thresholding policy.
+* `GET /api/model-results` — M1/M2/M3 model-selection sweep (Logistic vs. Random Forest vs. XGBoost+Macro).
 * `GET /api/validation` — Out-of-sample validation metrics (2023–2024).
 * `GET /api/holdout` — Sealed final holdout results (`2025-01-01` to `2026-08-25`).
+* `GET /api/holdout-access` — Provenance/integrity audit record for the sealed final holdout (dataset, spec, and results hashes).
 * `GET /api/risk` — Position sizing formulas, integer contract conversion, and equity leverage.
 * `GET /api/stress-tests` — Monte Carlo drawdown distributions and multi-regime performance.
+* `GET /api/friction-stress` — Transaction-cost sensitivity sweep over the Validation-period sample.
 * `GET /api/features` — Detailed documentation of the 13 Tier-A technical features.
+* `GET /api/candidates` — Per-candidate detail (features, probability, decision, real outcome) for Development and Final Holdout, powering the Meta-Labeling and Strategy Labs. Re-derived for display from frozen, already-published code — see `scripts/build_candidate_explorer_data.py`.
 
 ---
 

@@ -107,3 +107,14 @@ scratch/
 *.tmp
 *.bak
 *.orig
+
+# ------------------------------------------------------------
+# Node / Next.js frontend
+# ------------------------------------------------------------
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+npm-debug.log*

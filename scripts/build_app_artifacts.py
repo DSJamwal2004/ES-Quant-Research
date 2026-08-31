@@ -127,6 +127,7 @@ def main() -> int:
                 "stage": "Stage 4B",
                 "title": "Protocol 2.0 Meta-Labeling & ML Baselines",
                 "milestone": "Random Forest meta-model pruned 11 bad trades on Validation (2023-2024), lifting win rate from 50.0% to 66.7% and converting negative baseline (-0.88%) into positive return (+2.68%).",
+                "provenance_note": "The +2.68% above is this stage's own interim figure, measured before Stage 4C's volatility-targeted position sizing existed. Once sizing was frozen, the same 15 selected trades / 66.7% win rate carried a Validation return of +4.96% (Base) / +4.92% (Conservative) \u2014 see the Validation section for the authoritative, final figure.",
             },
             {
                 "stage": "Stage 4C",
@@ -184,6 +185,10 @@ def main() -> int:
             ],
         },
         "model_metadata.json": frozen_spec,
+        "candidates.json": load_json(PROJECT_ROOT / "experiments/productization/candidate_explorer.json")
+        if (PROJECT_ROOT / "experiments/productization/candidate_explorer.json").exists() else {},
+        "trade_replay.json": load_json(PROJECT_ROOT / "experiments/productization/trade_replay_windows.json")
+        if (PROJECT_ROOT / "experiments/productization/trade_replay_windows.json").exists() else {},
     }
 
     for name, data in artifact_files.items():
