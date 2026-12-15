@@ -1,0 +1,11 @@
+# Lean runtime dependencies for the Research API container (no Jupyter / plotting / vendor SDKs).
+numpy==2.5.2
+pandas==3.0.5
+pyarrow==25.0.1
+scipy==1.18.1
+scikit-learn==1.9.0
+PyYAML==6.0.3
+python-dotenv==1.2.3
+fastapi==0.168.0
+uvicorn==0.57.0
+pydantic==2.14.4

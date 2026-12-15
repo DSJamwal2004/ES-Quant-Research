@@ -1,0 +1,24 @@
+# Research API image. Build:  docker build -f Dockerfile.api -t es-research-api .
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    ES_RESEARCH_DB=/var/lib/es-research/research.db
+
+WORKDIR /app
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+
+COPY src/ src/
+COPY configs/ configs/
+# Only the committed processed datasets ship in the image. Licensed vendor data must be
+# mounted at runtime (e.g. -v /secure/data/private:/app/data/private), never baked in.
+COPY data/processed/ data/processed/
+
+RUN useradd --create-home --uid 10001 research && mkdir -p /var/lib/es-research /app/data/private \
+    && chown -R research /var/lib/es-research /app/data/private
+USER research
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health').status==200 else 1)"
+CMD ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]

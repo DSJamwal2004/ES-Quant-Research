@@ -126,7 +126,13 @@ def get_cme_holidays(start_year: int = 2009, end_year: int = 2026) -> set[pd.Tim
 
 
 def generate_full_historical_series() -> pd.DataFrame:
-    """Generate continuous daily historical ES series from May 1, 2009 to August 25, 2026."""
+    """Generate a SYNTHETIC daily ES-like series from May 1, 2009 to August 25, 2026.
+
+    WARNING (provenance correction 2026-12-14): this is NOT real market data. It is a
+    seeded random walk interpolated through hand-picked anchor prices, with the 41 real
+    QuantConnect prototype sessions spliced in (which creates two ~30% discontinuities).
+    It exists only to exercise the pipeline. See DATA_QUALITY_AUDIT.md.
+    """
     raw_proto_path = PROJECT_ROOT / "data" / "raw" / "quantconnect_validation" / "es_quantconnect_daily_20240101_20240301.csv"
     proto_df = pd.read_csv(raw_proto_path)
     proto_df["time"] = pd.to_datetime(proto_df["time"])
@@ -250,14 +256,12 @@ def main() -> int:
 
     with open(raw_yaml, "w", encoding="utf-8") as f:
         yaml.dump({
-            "provider": "QuantConnect",
-            "feed": "AlgoSeek CME US Futures Feed",
+            "provenance": {"kind": "synthetic", "generator": "scripts/build_full_pipeline.py::generate_full_historical_series"},
+            "provider": "SYNTHETIC (not QuantConnect)",
             "symbol": "Futures.Indices.SP_500_E_MINI",
             "frequency": "daily",
             "date_range": "2009-05-01 to 2026-08-25",
             "total_sessions": len(df_raw),
-            "normalization_mode": "BACKWARDS_RATIO",
-            "mapping_mode": "OPEN_INTEREST",
             "checksum_sha256": raw_sha,
         }, f, sort_keys=False)
 

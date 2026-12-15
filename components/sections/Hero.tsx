@@ -10,7 +10,7 @@ import { getOverview, getHoldoutResults, formatPct, formatRatio } from "@/lib/da
 import { prefersReducedMotion } from "@/lib/motion";
 
 const STATUS_ITEMS = [
-  { label: "Real ES data", value: "2009\u20132026" },
+  { label: "Price data", value: "Synthetic (see notice)" },
   { label: "Protocol 2.0", value: "Frozen" },
   { label: "ML", value: "Meta-labeling" },
 ];
@@ -91,7 +91,7 @@ export function Hero() {
               >
                 <span className="font-mono-tab text-xs text-signal-sage uppercase tracking-wide">Meta-Labeling Lab</span>
                 <span className="text-sm text-paper leading-snug">
-                  Pick a real candidate trade and watch the model decide.
+                  Pick a historical candidate trade and watch the model decide.
                 </span>
                 <span className="font-mono-tab text-[11px] text-paper-dim group-hover:text-paper transition-colors mt-1">
                   Explore &rarr;
@@ -149,10 +149,10 @@ export function Hero() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-hairline pt-8">
             <MetricStat
               value={formatPct(lifecycle.cumulative_return)}
-              label="Lifecycle return, 2020–2026"
+              label="Dev+Val+Holdout return, 2020–2026 (synthetic data)"
               tone="positive"
             />
-            <MetricStat value={formatRatio(lifecycle.sharpe_ratio)} label="Lifecycle Sharpe" tone="positive" />
+            <MetricStat value={formatRatio(lifecycle.sharpe_ratio)} label="Trade-sequence return/risk (not a portfolio Sharpe)" tone="positive" />
             <MetricStat
               value={formatPct(holdoutMeta.base_friction.cumulative_return)}
               label="Final holdout return, 2025–2026"

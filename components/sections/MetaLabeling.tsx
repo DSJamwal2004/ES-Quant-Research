@@ -164,7 +164,7 @@ export function MetaLabeling() {
             Meta-Labeling Lab
           </p>
           <h3 className="font-display text-2xl md:text-3xl font-semibold mb-3">
-            Pick a real candidate. Watch the model decide.
+            Pick a candidate. Watch the model decide.
           </h3>
           <p className="max-w-2xl text-paper-dim mb-8 text-sm">
             Every entry below is a real 20-day Donchian breakout, re-scored with the frozen model

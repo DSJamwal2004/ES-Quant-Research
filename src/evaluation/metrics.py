@@ -1,6 +1,11 @@
 """
 src.evaluation.metrics
 ======================
+LEGACY trade-sequence metrics, kept for reproducing the Stage 3-5 experiment scripts.
+New code must use ``src.evaluation.performance`` (daily mark-to-market equity).
+Fixed 2026-12-14: drawdown now includes initial equity; undefined Sortino / profit
+factor are NaN (serialised as null) instead of fabricated values.
+
 Authoritative Performance Evaluation Metrics and Financial Statistics Suite.
 
 Provides standardized, vectorized calculations for:
@@ -38,7 +43,13 @@ class PerformanceReport:
     avg_trade_return_bps: float
     total_cost_drag_bps: float
 
-    def to_dict(self) -> dict[str, float | int]:
+    def to_dict(self) -> dict[str, float | int | None]:
+        def _r(x: float, nd: int) -> float | None:
+            return None if not np.isfinite(x) else round(x, nd)
+        return {k: (v if not isinstance(v, float) else _r(v, 2 if k.endswith("_bps") else 4))
+                for k, v in self._raw().items()}
+
+    def _raw(self) -> dict[str, float | int]:
         return {
             "total_candidates": self.total_candidates,
             "trades_taken": self.trades_taken,
@@ -70,7 +81,9 @@ def compute_max_drawdown(returns: Sequence[float]) -> float:
     arr = np.asarray(returns, dtype=float)
     if len(arr) == 0:
         return 0.0
-    equity = np.cumprod(1.0 + arr)
+    # Fix (audit H-1): the initial equity of 1.0 is a valid peak; a losing first
+    # trade is a drawdown.
+    equity = np.concatenate([[1.0], np.cumprod(1.0 + arr)])
     peak = np.maximum.accumulate(equity)
     dd = (equity - peak) / peak
     return float(abs(np.min(dd)))
@@ -94,7 +107,8 @@ def compute_profit_factor(returns: Sequence[float]) -> float:
     gross_win = float(np.sum(wins))
     gross_loss = float(abs(np.sum(losses)))
     if gross_loss == 0.0:
-        return 100.0 if gross_win > 0 else 1.0
+        # Fix (audit H-3): undefined, not a 100.0 sentinel.
+        return float("nan")
     return float(gross_win / gross_loss)
 
 
@@ -178,7 +192,9 @@ def evaluate_trading_performance(
             downside_vol = float(abs(downside[0]) * np.sqrt(trades_per_year))
             sortino = float(ann_ret / downside_vol) if downside_vol > 1e-8 else 0.0
         else:
-            sortino = float(sharpe * 1.5) if sharpe > 0 else 0.0
+            # Fix (audit H-2): previously fabricated as sharpe * 1.5. With no
+            # losing trades the Sortino ratio is undefined.
+            sortino = float("nan")
     else:
         ann_vol = 0.0
         sharpe = 0.0

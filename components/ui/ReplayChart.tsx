@@ -56,7 +56,7 @@ export function ReplayChart({
   }, [bars, signalIndex]);
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Real price path around this candidate">
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Price path around this candidate">
       {/* Barrier levels */}
       <line x1={0} y1={y(profitBarrier)} x2={W} y2={y(profitBarrier)} stroke="var(--color-signal-sage)" strokeOpacity={0.4} strokeDasharray="4 4" strokeWidth={1} />
       <line x1={0} y1={y(stopBarrier)} x2={W} y2={y(stopBarrier)} stroke="var(--color-signal-rust)" strokeOpacity={0.4} strokeDasharray="4 4" strokeWidth={1} />
@@ -73,7 +73,7 @@ export function ReplayChart({
         breakout
       </text>
 
-      {/* Real price path */}
+      {/* Price path (synthetic dataset; see provenance notice) */}
       <path ref={pathRef} d={linePath} fill="none" stroke="var(--color-paper)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 
       {/* Entry marker */}

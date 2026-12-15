@@ -1,7 +1,11 @@
 """
 src.features.news
 =================
-Zero-Cost Financial News Intelligence and FinBERT Sentiment Engine for ES Futures.
+Financial News Sentiment Feature Engine for ES Futures.
+
+PROVENANCE WARNING (2026-12-14): the session-level sentiment generator in this module
+produces SYNTHETIC values (anchor sentiment plus seeded noise). No Tiingo articles are
+downloaded and FinBERT is never run. The session-mapping logic is valid; the values are not.
 
 Key Protocol Features:
   1. Strict UTC -> America/New_York timestamp normalization.

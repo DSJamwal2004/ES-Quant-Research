@@ -1,10 +1,16 @@
+provenance:
+  kind: synthetic
+  description: Anchor sentiment plus RandomState(999) noise and Poisson article counts generated in src/features/news.py.
+    NOT Tiingo news and NOT FinBERT output.
+  corrected_on: '2026-12-14'
+  see: DATA_QUALITY_AUDIT.md
+  research_validity: Results computed on this dataset are not evidence about real ES futures.
 dataset_name: es_news_features_full
 version: 1.0.0
 status: frozen_news_features
 created_at_utc: '2026-08-25T16:17:59.052096+00:00'
-model: ProsusAI/finbert
-anti_leakage_contract: Articles after 17:00 ET, weekends, and holidays mapped to next
-  trading session.
+anti_leakage_contract: Articles after 17:00 ET, weekends, and holidays mapped to next trading session.
 total_sessions: 4375
 column_count: 7
 checksum_sha256: 52364e874d214d281c8d5946c0830e0c2e98fa9d73092fb038e8a7096141ac9e
+original_claim_model_INCORRECT: ProsusAI/finbert

@@ -352,6 +352,26 @@ class TestSyntheticFixture:
 # Tests -- provider interfaces
 # -----------------------------------------------------------------------------
 
+_RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
+
+
+def _has_files(subdir: str, pattern: str) -> bool:
+    d = _RAW_DIR / subdir
+    return d.is_dir() and any(d.glob(pattern))
+
+
+# Licensed vendor samples live in gitignored data/raw/ and are never committed,
+# so these integration tests skip (rather than fail) in CI and fresh clones.
+needs_firstrate = pytest.mark.skipif(
+    not _has_files("firstrate", "*.csv"),
+    reason="FirstRate sample not present in data/raw/firstrate (licensed, gitignored)",
+)
+needs_quantconnect = pytest.mark.skipif(
+    not _has_files("quantconnect_validation", "*"),
+    reason="QuantConnect sample not present in data/raw/quantconnect_validation (licensed, gitignored)",
+)
+
+
 class TestProviderInterfaces:
     """Provider implementations and interface contracts."""
 
@@ -361,6 +381,7 @@ class TestProviderInterfaces:
         with pytest.raises((EnvironmentError, NotImplementedError)):
             provider.download()
 
+    @needs_firstrate
     def test_firstrate_load_loads_real_sample_to_canonical_schema(self) -> None:
         from src.data.providers.firstrate import FirstRateProvider
         provider = FirstRateProvider()
@@ -398,6 +419,7 @@ class TestProviderInterfaces:
         assert meta["provider"] == "Databento"
         assert meta["instrument"] == "ES"
 
+    @needs_quantconnect
     def test_quantconnect_load_loads_validation_sample_to_canonical_schema(self) -> None:
         from src.data.providers.quantconnect import QuantConnectProvider
         provider = QuantConnectProvider()
@@ -412,6 +434,7 @@ class TestProviderInterfaces:
         report = provider.validate(df)
         assert report.passed, f"QuantConnect validation failed: {report.errors}"
 
+    @needs_quantconnect
     def test_quantconnect_metadata_returns_dict(self) -> None:
         from src.data.providers.quantconnect import QuantConnectProvider
         provider = QuantConnectProvider()

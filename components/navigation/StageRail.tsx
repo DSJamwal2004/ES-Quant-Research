@@ -101,9 +101,13 @@ export function StageRail({ sections }: StageRailProps) {
         aria-label="Research stages"
         className="hidden lg:flex fixed left-0 top-0 h-dvh w-[var(--rail-width)] flex-col items-center justify-between border-r border-hairline py-8 z-50 bg-ink"
       >
-        <span className="font-mono-tab text-[10px] text-paper-dim [writing-mode:vertical-lr] rotate-180">
-          ES · 2009&ndash;2026
-        </span>
+        <a
+          href="/lab"
+          aria-label="Open the Research Lab"
+          className="font-mono-tab text-[10px] uppercase tracking-[0.14em] text-signal-sage [writing-mode:vertical-lr] rotate-180 hover:text-paper"
+        >
+          Research Lab &rarr;
+        </a>
 
         <ol className="flex flex-col gap-4">
           {sections.map((section) => {

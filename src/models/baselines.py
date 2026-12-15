@@ -41,7 +41,10 @@ from sklearn.metrics import (
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 import yaml
-import xgboost as xgb
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # xgboost is optional at runtime (not in requirements-api.txt)
+    import xgboost as xgb
 
 from src.data.config_loader import PROJECT_ROOT
 
@@ -295,6 +298,8 @@ def create_xgboost(
     random_state: int = 42,
 ) -> xgb.XGBClassifier:
     """Create conservative regularized XGBoost classifier."""
+    import xgboost as xgb  # lazy: keeps the API image free of xgboost
+
     return xgb.XGBClassifier(
         max_depth=max_depth,
         learning_rate=learning_rate,
