@@ -53,11 +53,26 @@ These numbers are on **synthetic** data. They show the engine works; they are no
 | Console errors | None |
 | API down → lab shows an offline screen with instructions | ✅ |
 
-## 4. Not verified
+## 4. API container (`Dockerfile.api`)
+
+Docker Engine 29.10.1 (Docker Desktop). Ran `docker build -f Dockerfile.api -t es-research-api:verify .` and `docker run -p 8001:8000 -e RESEARCH_API_TOKEN=…`.
+
+| Check | Result |
+|---|---|
+| Image builds from `requirements-api.txt` (no xgboost/Jupyter) | ✅ |
+| Container `HEALTHCHECK` | ✅ `healthy` |
+| Runs as non-root | ✅ user `research` |
+| `/api/health`, `/api/datasets` | ✅ 200. Datasets: `es-daily-synthetic` (synthetic, quality `fail`), `es-daily-qc-2024q1` (real, `pass`). The FirstRate sample is absent by design: `data/raw/` is not baked into the image |
+| `POST /api/experiments` without a token | ✅ 401 |
+| Default run (ML filter off) | ✅ Total return +166.39 %, Sharpe 0.4367, MaxDD 17.35 %, 201 trades. Identical to the native run in §3 |
+| `rerun` | ✅ Identical metrics |
+| `trades.csv` export | ✅ |
+| Known gap | `git_commit` is recorded as `null` in the container because `.git` is not in the image. Pass the commit as a build arg or env var if container-run provenance is needed |
+
+## 5. Not verified
 
 | Item | Reason |
 |---|---|
-| `Dockerfile.api` image build and run | Docker daemon not running on this machine. Not started without approval |
 | GitHub Actions CI (`.github/workflows/ci.yml`) | Requires a push, which was not done without approval |
 | Any result on real full-history ES data | No licensed dataset available (see DATA_QUALITY_AUDIT.md) |
 | Production deployment | Not performed (see DEPLOYMENT.md) |

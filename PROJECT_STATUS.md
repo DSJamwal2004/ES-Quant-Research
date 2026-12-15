@@ -28,7 +28,7 @@ The original narrative site is preserved and clearly labelled.
 | Dataset importer (FirstRate / QuantConnect / Databento / generic, CME-session resampling) | ✅ Done (CLI) | FirstRate 1h sample imported and resampled |
 | Real full-history ES research | ⛔ **Blocked** | Needs licensed data from the owner (DATA_QUALITY_AUDIT §5) |
 | Re-validation of Protocol 2 on real data | ⛔ Blocked | Depends on the item above. Must be a new protocol version with a pre-registered holdout |
-| API container image | ⚠ Written, build **not verified** | The Docker daemon was not running on this machine |
+| API container image | ✅ Built and run locally | Docker 29.10.1: healthy, non-root, 401 without token, run/rerun reproduce native results (TEST_REPORT §4) |
 | CI workflow | ⚠ Written, **not run** | Requires pushing to GitHub (not done without approval) |
 | LLM research assistant | ⏸ Deferred | ADR-008: needs an API key and a cost decision |
 | Multi-user auth / isolation | ⏸ Deferred | Single-researcher design. Token-protected writes and read-only mode exist |
