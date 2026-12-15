@@ -48,66 +48,84 @@ import featureMetadataJson from "@/app/api/data/feature_metadata.json";
 import candidatesJson from "@/app/api/data/candidates.json";
 import tradeReplayJson from "@/app/api/data/trade_replay.json";
 
+/**
+ * Every artifact carries a top-level `data_provenance` block (injected by
+ * scripts/build_app_artifacts.py). It is metadata, not research data, so it is
+ * removed here: sections that iterate an artifact with Object.entries must not
+ * see it as a row. Read it with getArtifactProvenance() instead.
+ */
+function stripProvenance<T>(json: T): T {
+  if (json && typeof json === "object" && !Array.isArray(json) && "data_provenance" in json) {
+    const { data_provenance, ...rest } = json as Record<string, unknown>;
+    return rest as T;
+  }
+  return json;
+}
+
+export function getArtifactProvenance(): unknown {
+  return (overviewJson as Record<string, unknown>).data_provenance ?? null;
+}
+
 export function getOverview(): OverviewData {
-  return overviewJson as unknown as OverviewData;
+  return stripProvenance(overviewJson) as unknown as OverviewData;
 }
 
 export function getResearchHistory(): ResearchHistoryData {
-  return researchHistoryJson as unknown as ResearchHistoryData;
+  return stripProvenance(researchHistoryJson) as unknown as ResearchHistoryData;
 }
 
 export function getStrategyResults(): StrategyResultsData {
-  return strategyResultsJson as unknown as StrategyResultsData;
+  return stripProvenance(strategyResultsJson) as unknown as StrategyResultsData;
 }
 
 export function getModelMetadata(): ModelMetadataData {
-  return modelMetadataJson as unknown as ModelMetadataData;
+  return stripProvenance(modelMetadataJson) as unknown as ModelMetadataData;
 }
 
 /** Threshold/model-selection sweep (M1 Logistic vs M2 RF vs M3 XGBoost+Macro). */
 export function getModelResults(): ModelResultsData {
-  return modelResultsJson as unknown as ModelResultsData;
+  return stripProvenance(modelResultsJson) as unknown as ModelResultsData;
 }
 
 export function getValidationResults(): ValidationResultsData {
-  return validationResultsJson as unknown as ValidationResultsData;
+  return stripProvenance(validationResultsJson) as unknown as ValidationResultsData;
 }
 
 export function getHoldoutResults(): HoldoutResultsData {
-  return holdoutResultsJson as unknown as HoldoutResultsData;
+  return stripProvenance(holdoutResultsJson) as unknown as HoldoutResultsData;
 }
 
 /** Provenance / integrity metadata for the sealed final holdout. */
 export function getHoldoutAccess(): HoldoutAccessData {
-  return holdoutAccessJson as unknown as HoldoutAccessData;
+  return stripProvenance(holdoutAccessJson) as unknown as HoldoutAccessData;
 }
 
 export function getRiskResults(): RiskResultsData {
-  return riskResultsJson as unknown as RiskResultsData;
+  return stripProvenance(riskResultsJson) as unknown as RiskResultsData;
 }
 
 export function getStressTestResults(): StressTestResultsData {
-  return stressTestResultsJson as unknown as StressTestResultsData;
+  return stripProvenance(stressTestResultsJson) as unknown as StressTestResultsData;
 }
 
 /** Cost-sensitivity sweep over the Validation-period sample (not the holdout). */
 export function getFrictionStress(): FrictionStressData {
-  return frictionStressJson as unknown as FrictionStressData;
+  return stripProvenance(frictionStressJson) as unknown as FrictionStressData;
 }
 
 export function getFeatureMetadata(): FeatureMetadataData {
-  return featureMetadataJson as unknown as FeatureMetadataData;
+  return stripProvenance(featureMetadataJson) as unknown as FeatureMetadataData;
 }
 
 /** Per-candidate detail (feature snapshot, probability, decision, real outcome)
  *  for Development + Final Holdout. See lib/types.ts for scope/exclusions. */
 export function getCandidateExplorer(): CandidateExplorerData {
-  return candidatesJson as unknown as CandidateExplorerData;
+  return stripProvenance(candidatesJson) as unknown as CandidateExplorerData;
 }
 
 /** Real OHLCV windows around each candidate in getCandidateExplorer(). */
 export function getTradeReplay(): TradeReplayData {
-  return tradeReplayJson as unknown as TradeReplayData;
+  return stripProvenance(tradeReplayJson) as unknown as TradeReplayData;
 }
 
 // ---------------------------------------------------------------------------
