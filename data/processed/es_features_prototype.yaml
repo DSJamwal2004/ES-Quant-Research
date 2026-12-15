@@ -1,3 +1,9 @@
+provenance:
+  kind: derived
+  description: Derived from the real 41-session QuantConnect prototype (es_daily_canonical).
+  license_note: Vendor data subject to QuantConnect/AlgoSeek terms; redistribution may be restricted.
+    Owner review required (RISK_REGISTER R-02).
+  corrected_on: '2026-12-14'
 dataset_name: es_features_prototype
 version: 1.0.0
 status: derived_features_prototype

@@ -1,6 +1,11 @@
 """
 src.backtesting.engine
 ======================
+LEGACY trade-sequence evaluator used by the Stage 3-5 scripts. It compounds per-trade
+price returns and therefore is NOT a portfolio backtest. New research must use
+``src.backtesting.portfolio`` (daily mark-to-market, single position, integer contracts).
+Fixed 2026-12-14: drawdown includes initial equity; undefined ratios are NaN.
+
 Deterministic Economic Backtesting & Performance Evaluation Engine for Futures Trading.
 
 Computes trade-by-trade and portfolio-level financial metrics with realistic CME Globex
@@ -69,7 +74,13 @@ class BacktestMetrics:
     avg_trade_return_bps: float
     total_cost_drag_bps: float
 
-    def to_dict(self) -> dict[str, float | int]:
+    def to_dict(self) -> dict[str, float | int | None]:
+        def _r(x: float, nd: int) -> float | None:
+            return None if not np.isfinite(x) else round(x, nd)
+        return {k: (v if not isinstance(v, float) else _r(v, 2 if k.endswith("_bps") else 4))
+                for k, v in self._raw().items()}
+
+    def _raw(self) -> dict[str, float | int]:
         return {
             "total_trades": self.total_trades,
             "trades_taken": self.trades_taken,
@@ -149,8 +160,9 @@ def compute_performance_metrics(
     losses = net_returns[net_returns < 0]
     win_rate = len(wins) / n_taken if n_taken > 0 else 0.0
     gross_profits = wins.sum() if len(wins) > 0 else 0.0
-    gross_losses = np.abs(losses.sum()) if len(losses) > 0 else 1e-9
-    profit_factor = gross_profits / gross_losses if gross_losses > 0 else 0.0
+    gross_losses = float(np.abs(losses.sum())) if len(losses) > 0 else 0.0
+    # Fix (audit H-3): undefined without losing trades (was ~1e9 sentinel).
+    profit_factor = float(gross_profits / gross_losses) if gross_losses > 0 else float("nan")
 
     # Cumulative equity curve
     equity_curve = np.cumprod(1.0 + net_returns)
@@ -171,12 +183,14 @@ def compute_performance_metrics(
 
     # Downside deviation for Sortino
     downside_returns = np.minimum(0.0, net_returns)
-    downside_vol = float(np.std(downside_returns, ddof=1) * np.sqrt(n_taken / years)) if n_taken > 1 else 1e-9
-    sortino_ratio = (annualized_return / downside_vol) if downside_vol > 0 else 0.0
+    downside_vol = float(np.std(downside_returns, ddof=1) * np.sqrt(n_taken / years)) if n_taken > 1 else 0.0
+    sortino_ratio = (annualized_return / downside_vol) if downside_vol > 1e-15 else float("nan")
 
     # Maximum Drawdown
-    running_max = np.maximum.accumulate(equity_curve)
-    drawdowns = (equity_curve - running_max) / running_max
+    # Fix (audit H-1): include initial equity 1.0 as a peak.
+    eq0 = np.concatenate([[1.0], equity_curve])
+    running_max = np.maximum.accumulate(eq0)
+    drawdowns = (eq0 - running_max) / running_max
     max_drawdown = float(np.abs(np.min(drawdowns))) if len(drawdowns) > 0 else 0.0
 
     calmar_ratio = (annualized_return / max_drawdown) if max_drawdown > 0 else 0.0

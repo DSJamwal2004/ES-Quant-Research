@@ -1,3 +1,10 @@
+provenance:
+  kind: real
+  description: Real QuantConnect (AlgoSeek CME) export, 41 sessions 2024-01-02..2024-03-01, backwards-ratio
+    adjusted, open-interest mapping.
+  license_note: Vendor data subject to QuantConnect/AlgoSeek terms; redistribution may be restricted.
+    Owner review required (RISK_REGISTER R-02).
+  corrected_on: '2026-12-14'
 dataset_name: es_daily_canonical
 version: 1.0.0
 status: frozen_canonical
@@ -60,9 +67,7 @@ transformation_history:
 - 4. Verified 100% OHLC consistency and non-negative prices.
 - 5. Exported to snappy-compressed Parquet.
 known_limitations:
-- Daily Close represents last traded price at 16:59:59 ET, not CME 16:15 ET official
-  settlement price.
-- Daily Volume represents electronic matching engine volume, excluding post-close
-  block trades / EFRPs.
-- Historical range of current prototype covers 2024-01-02 to 2024-03-01; full 17-year
-  history to be ingested via same pipeline.
+- Daily Close represents last traded price at 16:59:59 ET, not CME 16:15 ET official settlement price.
+- Daily Volume represents electronic matching engine volume, excluding post-close block trades / EFRPs.
+- Historical range of current prototype covers 2024-01-02 to 2024-03-01; full 17-year history to be ingested
+  via same pipeline.

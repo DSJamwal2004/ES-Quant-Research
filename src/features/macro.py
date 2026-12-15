@@ -1,7 +1,11 @@
 """
 src.features.macro
 ==================
-Point-in-Time Macroeconomic Feature Engine for ES Futures (ALFRED / FRED).
+Point-in-Time Macroeconomic Feature Engine for ES Futures.
+
+PROVENANCE WARNING (2026-12-14): generate_macro_features() produces SYNTHETIC series
+(interpolated anchor values plus seeded noise). It does not download FRED/ALFRED data.
+The feature *transformations* below are valid; the input values are not real.
 
 Key Variables:
   1. T10Y2Y: 10-Year Minus 2-Year Treasury Yield Spread (Term Premium / Yield Curve Slope).

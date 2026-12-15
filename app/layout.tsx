@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import { StageRail } from "@/components/navigation/StageRail";
-import { SECTIONS } from "@/lib/sections";
 import "./globals.css";
 
 // Self-hosted (see app/fonts/README.md): next/font/google would need to
@@ -33,7 +31,7 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "ES-Quant-Research \u2014 A leakage-controlled ML research framework for ES futures",
+  title: "ES-Quant-Research \u2014 leakage-controlled research platform for ES futures strategies",
   description:
     "A leakage-controlled machine-learning research framework for E-mini S&P 500 futures: why Protocol 1.0 failed, how Protocol 2.0's Donchian breakout and Random Forest meta-labeling replaced it, and why the sealed final holdout is classified inconclusive.",
 };
@@ -48,10 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <StageRail sections={SECTIONS} />
-        <main id="main-content" className="lg:pl-[var(--rail-width)]">
-          {children}
-        </main>
+        {children}
       </body>
     </html>
   );

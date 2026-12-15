@@ -1,3 +1,9 @@
+provenance:
+  kind: synthetic
+  description: Triple-barrier labels computed from the synthetic es_daily_canonical_full series.
+  corrected_on: '2026-12-14'
+  see: DATA_QUALITY_AUDIT.md
+  research_validity: Results computed on this dataset are not evidence about real ES futures.
 dataset_name: es_labels_full
 version: 1.0.0
 status: derived_labels_full

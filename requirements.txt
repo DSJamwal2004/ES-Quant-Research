@@ -131,3 +131,7 @@ widgetsnbextension==4.0.16
 xgboost==3.4.1
 yarl==1.24.5
 zstandard==0.25.0
+fastapi==0.168.0
+uvicorn==0.57.0
+pydantic==2.14.4
+starlette==1.10.0
